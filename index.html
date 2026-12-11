@@ -648,10 +648,10 @@ let WEAR=null,CURB='',BAGOPEN=false;
 function makeWear(W_,noLight){const g=new THREE.Group(),m=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
  if(W_==='hat'){const red=m(0xc8102e,{roughness:.85}),wh=m(0xffffff,{roughness:.95});const c=new THREE.Mesh(new THREE.ConeGeometry(.115,.26,24,1,true),red);c.position.set(0,.13,-.01);c.rotation.x=-.35;g.add(c);
   const b=new THREE.Mesh(new THREE.TorusGeometry(.105,.03,10,28),wh);b.rotation.x=Math.PI/2;g.add(b);const bl=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),wh);bl.position.set(0,.235,-.1);g.add(bl)}
- else if(W_==='antler'){const br=m(0x8a5a36),band=m(0x7a1020);const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),band);bd.rotation.y=Math.PI/2;bd.position.y=-.01;g.add(bd);
+ else if(W_==='antler'){const br=m(0x8a5a36),band=m(0x7a1020);const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),band);bd.position.y=-.01;g.add(bd);
   for(const sd of[-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.16,8),br);a.position.set(sd*.07,.07,0);a.rotation.z=-sd*.35;g.add(a);const t=new THREE.Mesh(new THREE.CylinderGeometry(.009,.012,.08,8),br);t.position.set(sd*.12,.12,0);t.rotation.z=-sd*1.0;g.add(t);
    const t2=new THREE.Mesh(new THREE.CylinderGeometry(.008,.011,.07,8),br);t2.position.set(sd*.06,.15,0);t2.rotation.z=sd*.3;g.add(t2);const bell=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),m(0xe2b04e,{metalness:.6,roughness:.3}));bell.position.set(sd*.1,0,.02);g.add(bell)}}
- else if(W_==='crown'){const gd=m(0xffd060,{metalness:.5,roughness:.3,emissive:0xffb020,emissiveIntensity:.9});const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),gd);bd.rotation.y=Math.PI/2;g.add(bd);
+ else if(W_==='crown'){const gd=m(0xffd060,{metalness:.5,roughness:.3,emissive:0xffb020,emissiveIntensity:.9});const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),gd);g.add(bd);
   const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.03:.07;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}sh.closePath();
   const st_=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.015,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:1}),gd);st_.position.set(0,.14,-.008);g.add(st_);if(!noLight){const pl=new THREE.PointLight(0xffd070,.6,1.5);pl.position.set(0,.14,.1);g.add(pl)}}
  g.traverse(o=>{if(o.material)o.material.side=THREE.DoubleSide});return g}
