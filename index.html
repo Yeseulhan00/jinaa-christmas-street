@@ -138,14 +138,15 @@ button{font:inherit;cursor:pointer}
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612112330';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612112337';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
@@ -157,7 +158,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x4a3d78);scene.fog=new THREE.FogExp2(0x8a6f96,0.014);
 const cam=new THREE.PerspectiveCamera(60,1,.1,900);
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,cam));
-const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.75,.5,.88);composer.addPass(bloom);composer.addPass(new OutputPass());
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.75,.35,.9);composer.addPass(bloom);composer.addPass(new OutputPass());const GRADE=new ShaderPass({uniforms:{tDiffuse:{value:null},px:{value:new THREE.Vector2(1/1024,1/1024)}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;vec3 b=(texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb)*.25;c=c+(c-b)*.55;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.12);c=(c-.5)*1.13+.5-.025;gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});composer.addPass(GRADE);
 let PRCAP=Math.min(2,devicePixelRatio||1),PRMAX=Math.min(1.75,devicePixelRatio||1),HQ=true,T=0,paused=true,seed=7;
 const R=()=>(seed=seed*16807%2147483647,(seed-1)/2147483646);
 const KEY='jinaa-xmas-3d-v1';
@@ -525,6 +526,7 @@ const ENV=[
  {n:'크리스마스 마켓',d:'주황 등불과 나무 노점의 포근한 골목',bg:0x6a3e58,fog:0xc08a6c,den:.015,sky:0xffdcb0,gnd:0xa07a68,hi:1.35,ex:1.22,pl:0xffa860,gr:0xfff6ea,sn:.35,bl:.78,au:0},
  {n:'캔디케인 터널',d:'빨강·하양 줄무늬 빛의 터널',bg:0x7a3468,fog:0xd8709c,den:.014,sky:0xffd0e0,gnd:0xb07090,hi:1.45,ex:1.2,pl:0xff7a96,gr:0xfff2f5,sn:.3,bl:.85,au:0},
  {n:'눈 덮인 마을',d:'푸른 달빛과 오로라, 조용한 눈마을',bg:0x1a2c66,fog:0x8aa6dc,den:.009,sky:0xe4eeff,gnd:0xa0b4dc,hi:1.65,ex:1.2,pl:0xffd8a8,gr:0xffffff,sn:1,bl:.65,au:1.25}];
+/* clearer air: thinner fog, softer glow */ENV.forEach(e=>{e.den*=.38;e.bl*=.65;e.ex=Math.max(1.0,e.ex-.1);e.hi*=.85;const g=new THREE.Color(e.gr).lerp(new THREE.Color(0xd2d8e8),.55);e.gr=g.getHex()});
 const ZB=[-58,-103,-147,-183,-208];
 const E={},cA=new THREE.Color(),cB=new THREE.Color();
 const CK=['bg','fog','sky','gnd','pl','gr'],NK=['den','hi','ex','sn','bl','au'];
@@ -537,7 +539,7 @@ let zoneShown=-1;
 function zoneBanner(){let k=0;ZB.forEach((b,i)=>{if(P.pos.z<b)k=i+1});if(k!==zoneShown&&!paused){zoneShown=k;const el=$('zb');el.querySelector('b').textContent=ENV[k].n;el.querySelector('span').textContent=ENV[k].d+(BGM.on?`  ·  ♪ ${SONGS[BGM.mode==='auto'?ZONE_SONG[k]:BGM.fixed].t}`:'');bgmZone(k);el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}}
 
 /* ---------- loop ---------- */
-function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,PRMAX);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();PU.scale.value=h*pr*.5}
+function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,PRMAX);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);if(typeof GRADE!=='undefined')GRADE.uniforms.px.value.set(1/(w*pr),1/(h*pr));cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();PU.scale.value=h*pr*.5}
 addEventListener('resize',resize);resize();
 function near(){let b=null,bd=3.1;for(const s of SP){const d=Math.hypot(s.x-P.pos.x,s.z-P.pos.z);if(d<bd){bd=d;b=s}}if(P.pos.z<-147&&P.pos.z>-184){let d2=2.4;for(const B of BOOTHS){if(B.x===undefined)continue;const d=Math.hypot(B.x-P.pos.x,B.z-P.pos.z);if(d<d2&&d<bd){d2=d;bd=d;b=B}}}return b}
 function circleBlock(cx,cz,r){const dx=P.pos.x-cx,dz=P.pos.z-cz,d=Math.hypot(dx,dz);if(d<r){P.pos.x=cx+dx/d*r;P.pos.z=cz+dz/d*r}}
