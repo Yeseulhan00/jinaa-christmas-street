@@ -155,9 +155,9 @@ try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x4a3d78);scene.fog=new THREE.FogExp2(0x8a6f96,0.014);
 const cam=new THREE.PerspectiveCamera(60,1,.1,900);
-const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:(devicePixelRatio||1)>1.5?2:4}));composer.addPass(new RenderPass(scene,cam));
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,cam));
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.75,.5,.88);composer.addPass(bloom);composer.addPass(new OutputPass());
-let PRCAP=1.25,PRMAX=1.25,HQ=true,T=0,paused=true,seed=7;
+let PRCAP=Math.min(2,devicePixelRatio||1),PRMAX=Math.min(1.75,devicePixelRatio||1),HQ=true,T=0,paused=true,seed=7;
 const R=()=>(seed=seed*16807%2147483647,(seed-1)/2147483646);
 const KEY='jinaa-xmas-3d-v1';
 
@@ -558,7 +558,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const tgt=new THREE.Vector3(),camPos=new THREE.Vector3(0,3,9);let last=performance.now(),fwT=1,actName='';
 let GH=0;function groundH(x,z){if(z>-243.3||z<-247.6||x<-16.2||x>20.2)return 0;if(x<-15)return .45*(x+16.2)/1.2;if(x>19)return .45*(20.2-x)/1.2;return .45}
 let lastF=0,perfAcc=0,perfN=0,perfLow=0;
-function frame(now){const fmin=paused?120:33;if(now-lastF<fmin-2){requestAnimationFrame(frame);return}const fdt=now-lastF;lastF=now;if(!paused&&fdt<400){perfAcc+=fdt;perfN++;if(perfN>=60){const avg=perfAcc/perfN;perfAcc=perfN=0;if(avg>45&&PRMAX>.8){PRMAX=Math.max(.8,PRMAX-.2);resize()}else if(avg<36&&PRMAX<PRCAP){PRMAX=Math.min(PRCAP,PRMAX+.1);resize()}}}
+function frame(now){const fmin=paused?120:33;if(now-lastF<fmin-2){requestAnimationFrame(frame);return}const fdt=now-lastF;lastF=now;if(!paused&&fdt<400){perfAcc+=fdt;perfN++;if(perfN>=60){const avg=perfAcc/perfN;perfAcc=perfN=0;if(avg>55&&PRMAX>1.1){PRMAX=Math.max(1.1,PRMAX-.15);resize()}else if(avg<38&&PRMAX<PRCAP){PRMAX=Math.min(PRCAP,PRMAX+.15);resize()}}}
  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;PU.t.value=T;PU.tw.value=FEST>0?7:(st.done?5:2.4);PU.gold.value+=((FEST>0?1:0)-PU.gold.value)*Math.min(1,dt*2);
  if(!paused)update(dt);
  {const gh=groundH(P.pos.x,P.pos.z);GH+=(gh-GH)*Math.min(1,dt*14);}J.g.position.set(P.pos.x,P.y+GH,P.pos.z);J.g.rotation.y=P.head;if(JUNH)JUNH.m.update(dt);if(CARN){CARN.r.rotation.y+=dt*.42;CARN.h.forEach((h,i)=>h.position.y=CARN.y0[i]+Math.sin(T*2.2+i*1.7)*.2)}if(J.glb){const G=J.glb,w=P.moving&&P.y===0&&!paused?1:0;G.wW+=(w-G.wW)*Math.min(1,dt*8);G.a.Walk.setEffectiveWeight(G.wW);G.a.Idle.setEffectiveWeight(1-G.wW);G.a.Walk.timeScale=G.hf?1.25:1.75;G.m.update(dt)}else{animate(J,P.ph,P.moving&&P.y===0,dt);J.g.position.y+=P.moving?Math.abs(Math.sin(P.ph))*.03:0}
