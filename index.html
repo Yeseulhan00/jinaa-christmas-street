@@ -6,7 +6,7 @@
 <title>Jinaa의 크리스마스 거리 3D</title>
 <meta name="claude:search" content="지나 캐릭터로 눈 내리는 3D 크리스마스 거리를 걸어 다니는 산책 게임. 빨간 벽돌 거리, 파스텔 캔디 상점가, 큰 트리와 회전목마가 있는 광장, 크리스마스 마켓, 캔디케인 빛 터널, 눈 덮인 마을을 지나며 장소마다 지나의 영상 장면을 보고 스탬프와 별을 모은다. 꼬마전구와 빛 번짐이 가득한 밤거리.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정한 겨울밤 산책, 지나의 일기 같은 말투
    IDEA: Jinaa 크리스마스 뮤직비디오 속 거리를 직접 걷는 3D 오르골
@@ -18,6 +18,15 @@
 html,body{margin:0;height:100%;background:#121735;color:var(--ink);font:16px/1.5 'Gowun Dodum',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer}
 /*skin*/@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#cele{position:fixed;inset:0;z-index:9;pointer-events:auto;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at 50% 42%,rgba(40,12,70,.55),rgba(5,3,20,.85))}#cele.on{opacity:1}
+#cele canvas{position:absolute;inset:0;width:100%;height:100%}
+#cele .mc{position:absolute;left:0;right:0;top:34%;text-align:center;font:clamp(40px,11.5vw,110px)/1.1 'Great Vibes',cursive;letter-spacing:1px;white-space:nowrap}
+#cele .mc span{display:inline-block;opacity:0;transform:translateY(30px) scale(.3) rotate(-12deg);background:linear-gradient(180deg,#fff6c8 0%,#ffd76a 40%,#e9a227 70%,#fff2b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,210,110,.9)) drop-shadow(0 0 28px rgba(255,90,130,.6));animation:mcIn .7s cubic-bezier(.2,1.6,.4,1) forwards,mcGlow 1.6s ease-in-out infinite alternate}
+#cele .mc .sp{width:.25em}
+@keyframes mcIn{to{opacity:1;transform:none}}@keyframes mcGlow{to{filter:drop-shadow(0 0 16px rgba(255,235,160,1)) drop-shadow(0 0 40px rgba(255,120,160,.85))}}
+#cele .sub{position:absolute;left:0;right:0;top:calc(34% + clamp(60px,16vw,140px));text-align:center;color:#fff;font:clamp(17px,4.6vw,26px) 'Jua',sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6);opacity:0;animation:subIn 1s ease forwards;animation-delay:2.2s;padding:0 12px}
+#cele .tap{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:rgba(255,255,255,.8);font:15px 'Jua',sans-serif;opacity:0;animation:subIn 1s ease forwards;animation-delay:4.5s}
+@keyframes subIn{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -32,7 +41,7 @@ button{font:inherit;cursor:pointer}
 .stamps span.on{background:var(--pink);border:1.5px solid #fff;color:#fff}
 .hud button{pointer-events:auto;min-height:34px}
 #next{display:none!important}
-#mute{min-width:42px;padding:0 10px;display:inline-grid;place-items:center}.mutebtn svg{width:22px;height:22px;display:block}.mutebtn.off svg .w{display:none}.mutebtn:not(.off) svg .x{display:none}.box{position:relative}.taphint{position:absolute;top:16px;left:12px;z-index:5;padding:6px 12px;border-radius:999px;background:rgba(20,16,50,.72);color:#fff;font:14px 'Jua',sans-serif;pointer-events:none;animation:th 1.6s ease-in-out infinite;transition:opacity .4s}.taphint.hide{opacity:0}@keyframes th{50%{transform:scale(1.05)}}.mstart{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid #f2cf7a;background:linear-gradient(180deg,#e8344e,#b81f37);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}.mstart.off{background:linear-gradient(180deg,#6d6a86,#4a475f)}.mstart svg{width:24px;height:24px}#mus{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#mute{min-width:42px;padding:0 10px;display:inline-grid;place-items:center}.mutebtn svg{width:22px;height:22px;display:block}.mutebtn.off svg .w{display:none}.mutebtn:not(.off) svg .x{display:none}.box{position:relative}.shop{display:flex;flex-direction:column;gap:8px;margin:10px 0}.shopit{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff4f8;border:1px solid #ffd4e4}.shopit .ic{font-size:26px;width:34px;text-align:center}.shopit .nm{flex:1;display:flex;flex-direction:column;line-height:1.25}.shopit small{color:#8a7a96;font-size:12.5px}.opt.sm{width:auto;min-width:64px;padding:8px 12px;margin:0;font-size:15px}.opt.sm.dis{opacity:.45}.taphint{position:absolute;top:16px;left:12px;z-index:5;padding:6px 12px;border-radius:999px;background:rgba(20,16,50,.72);color:#fff;font:14px 'Jua',sans-serif;pointer-events:none;animation:th 1.6s ease-in-out infinite;transition:opacity .4s}.taphint.hide{opacity:0}@keyframes th{50%{transform:scale(1.05)}}.mstart{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid #f2cf7a;background:linear-gradient(180deg,#e8344e,#b81f37);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}.mstart.off{background:linear-gradient(180deg,#6d6a86,#4a475f)}.mstart svg{width:24px;height:24px}#mus{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .songs{display:grid;gap:6px;margin-bottom:8px}.song{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.song small{font:13px 'Gowun Dodum',sans-serif;color:#8a7a96;white-space:nowrap}.song.on{background:#ffc9dc}
 @media(max-width:480px){.ttl{display:none}}
 
@@ -432,8 +441,8 @@ function lightPool(){const near=LAMPS.filter(l=>l.distanceTo(P.pos)<PLR);
 const heroL=new THREE.PointLight(0xffe0b8,2.2,6,1.4);scene.add(heroL);
 
 /* ---------- state ---------- */
-const fresh=()=>({stamps:{},stars:0,got:[],wishes:[],gift:0,given:0,warm:100,done:0});const st=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)Object.assign(st,s)}catch(e){}
+const fresh=()=>({stamps:{},stars:0,got:[],wishes:[],gift:0,given:0,warm:100,done:0,inv:{},wear:''});const st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)Object.assign(st,s)}catch(e){}if(!st.inv)st.inv={};if(st.wear===undefined)st.wear='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 for(const s of STARS)if(st.got.includes(s.id))s.m.visible=false;
 st.wishes.forEach((w,i)=>placeWish(i));cane.visible=!!st.given;smScarf.visible=!!st.stamps.snowman;
@@ -501,7 +510,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;PU.t.v
  {const gh=groundH(P.pos.x,P.pos.z);GH+=(gh-GH)*Math.min(1,dt*14);}J.g.position.set(P.pos.x,P.y+GH,P.pos.z);J.g.rotation.y=P.head;if(JUNH)JUNH.m.update(dt);if(CARN){CARN.r.rotation.y+=dt*.42;CARN.h.forEach((h,i)=>h.position.y=CARN.y0[i]+Math.sin(T*2.2+i*1.7)*.2)}if(J.glb){const G=J.glb,w=P.moving&&P.y===0&&!paused?1:0;G.wW+=(w-G.wW)*Math.min(1,dt*8);G.a.Walk.setEffectiveWeight(G.wW);G.a.Idle.setEffectiveWeight(1-G.wW);G.a.Walk.timeScale=G.hf?1.25:1.75;G.m.update(dt)}else{animate(J,P.ph,P.moving&&P.y===0,dt);J.g.position.y+=P.moving?Math.abs(Math.sin(P.ph))*.03:0}
  if(st.warm<15)J.g.position.x+=Math.sin(T*45)*.006;
  for(const n of NPC){n.g.position.z+=n.d*n.s*dt;n.ph+=dt*7*n.s;if(n.g.position.z>n.a||n.g.position.z<n.b)n.d*=-1;n.g.rotation.y=n.d>0?0:Math.PI;animate(n,n.ph,true,dt)}
- if(TRAIN)trainUpd(dt);carRot.rotation.y+=dt*.5;horses.forEach((h,i)=>h.position.y=1.3+Math.sin(T*2+i*1.6)*.25);topStar.rotation.y+=dt*.6;
+ if(TRAIN)trainUpd(dt);wearFollow();carRot.rotation.y+=dt*.5;horses.forEach((h,i)=>h.position.y=1.3+Math.sin(T*2+i*1.6)*.25);topStar.rotation.y+=dt*.6;
  for(const s of STARS)if(s.m.visible){if(s.sp){const d=cam.position.distanceTo(s.m.position);s.sp.material.opacity=Math.min(1,Math.max(0,(d-1.8)/5))*.75}s.m.rotation.y+=dt*2;s.m.position.y=(s.high?2.1:1)+Math.sin(T*2.5+s.id)*.08}
  for(const s of SP){s.ring.material.opacity=.35+.25*Math.sin(T*3);s.label.visible=Math.hypot(s.x-P.pos.x,s.z-P.pos.z)<34}
  envAt(P.pos.z);zoneBanner();snowPts.material.color.lerp(FEST>0?FESTC:WHITEC,Math.min(1,dt*2));snowPts.material.size+=((FEST>0?.16:.09)-snowPts.material.size)*Math.min(1,dt*2);const snowAmt=clamp(Math.sin(T*.1)*1.4+.5,0,1)*E.sn+(E.sn>=1?.25:0);snowG.setDrawRange(0,Math.round(SN*clamp(snowAmt,0,1)));
@@ -576,7 +585,7 @@ function setVid(n,img){const old=MV.querySelector('video');if(old)old.pause();if
 let HP=false;addEventListener('popstate',()=>{if(HP){HP=false;if(MOD.classList.contains('show'))closeM()}});
 function show(vid,html){if(!HP){try{history.pushState({jm:1},'');HP=true}catch(e){}}paused=true;IN.x=IN.y=0;KB.u=KB.d=KB.l=KB.r=0;if(vid!==undefined)setVid(vid);MT.innerHTML=html;MOD.classList.add('show');MOD.querySelector('.box').scrollTop=0}
 function text(html){MT.innerHTML=html}
-function closeM(){if(HP){HP=false;try{history.back()}catch(e){}}MOD.classList.remove('show');setVid(null);paused=false;bgmDuck(false);if(finaleNext){finaleNext=false;setTimeout(finale,400)}}
+function closeM(){if(HP){HP=false;try{history.back()}catch(e){}}MOD.classList.remove('show');setVid(null);paused=false;bgmDuck(false);if(finaleNext){finaleNext=false;setTimeout(celebrate,300)}}
 function stamp(id){const isNew=!st.stamps[id];st.stamps[id]=1;const n=Object.keys(st.stamps).length;if(isNew){ding(true);if(n===SP.length&&!st.done){st.done=1;finaleNext=true}}save();hud();
  const s=SP.find(s=>s.id===id);return`<div class="stp"><span class="seal">${s.s}</span>${isNew?'스탬프를 받았어요':'이미 받은 스탬프예요'} · ${n}/${SP.length}</div>`}
 function setPose(p){if(J.glb&&J.glb.hf)return;if(J.glb){const G=J.glb;for(const k of['PoseOpen','PoseWave','PoseV'])G.a[k].stop();if(p){const n={open:'PoseOpen',wave:'PoseWave',v:'PoseV'}[p];G.a.Walk.setEffectiveWeight(0);G.a.Idle.setEffectiveWeight(0);const a=G.a[n];a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.setEffectiveWeight(1);a.play();G.m.update(.001)}else{G.a.Idle.setEffectiveWeight(1);G.m.update(.001)}return}const[a0,a1]=J.arms;a0.rotation.set(0,0,-.1);a1.rotation.set(0,0,.1);if(p==='open'){a0.rotation.z=-1.25;a1.rotation.z=1.25}else if(p==='wave'){a1.rotation.z=2.6}else if(p==='v'){a1.rotation.x=-2.2;a1.rotation.z=.2;a0.rotation.x=-.3}}
@@ -585,6 +594,58 @@ function snapshot(pose){setPose(pose);J.legs.forEach(l=>l.rotation.x=0);J.g.rota
  const hi=heroL.intensity;heroL.position.copy(pc.position).add(new THREE.Vector3(0,.6,0));heroL.intensity=7;heroL.distance=9;renderer.render(scene,pc);heroL.intensity=hi;heroL.distance=6;const src=renderer.domElement,s=Math.min(src.width,src.height)*.9;const[c,g]=cnv(600,720);g.fillStyle='#fffaf3';g.fillRect(0,0,600,720);g.drawImage(src,(src.width-s)/2,(src.height-s)/2,s,s,36,36,528,528);
  g.fillStyle='#3a2a48';g.textAlign='center';g.font='50px Jua, sans-serif';g.fillText('Merry Little Us',300,636);g.font='23px "Gowun Dodum", sans-serif';g.fillStyle='#8a6a96';const d=new Date();g.fillText(`Jinaa · ${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} 캔디케인 터널`,300,684);
  setPose(null);return c.toDataURL('image/jpeg',.9)}
+const SHOP=[
+ {id:'hat',ic:'🎅',n:'산타 모자',d:'지나가 쓰고 다녀요',p:5,wear:1},
+ {id:'antler',ic:'🦌',n:'루돌프 머리띠',d:'반짝이는 빨간 코 방울',p:5,wear:1},
+ {id:'crown',ic:'⭐',n:'별 머리띠',d:'머리 위에서 빛나는 금빛 별',p:7,wear:1},
+ {id:'fw',ic:'🎆',n:'불꽃놀이',d:'지나 머리 위로 불꽃이 팡팡',p:3},
+ {id:'cocoa',ic:'☕',n:'핫초코',d:'마시멜로를 올린 따뜻한 한 잔',p:1},
+ {id:'orn',ic:'🔴',n:'유리 오너먼트',d:'기념품으로 모아요',p:2},
+ {id:'globe',ic:'🔮',n:'지나 스노우볼',d:'흔들면 눈이 내리는 기념품',p:6}];
+let WEAR=null;
+function wearUpd(){if(WEAR){scene.remove(WEAR);WEAR=null}if(!st.wear)return;const g=new THREE.Group(),m=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
+ if(st.wear==='hat'){const red=m(0xc8102e,{roughness:.85}),wh=m(0xffffff,{roughness:.95});const c=new THREE.Mesh(new THREE.ConeGeometry(.115,.26,24,1,true),red);c.position.set(0,.13,-.01);c.rotation.x=-.35;g.add(c);
+  const b=new THREE.Mesh(new THREE.TorusGeometry(.105,.03,10,28),wh);b.rotation.x=Math.PI/2;g.add(b);const bl=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),wh);bl.position.set(0,.235,-.1);g.add(bl)}
+ else if(st.wear==='antler'){const br=m(0x8a5a36),band=m(0x7a1020);const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),band);bd.rotation.y=Math.PI/2;bd.position.y=-.01;g.add(bd);
+  for(const sd of[-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.16,8),br);a.position.set(sd*.07,.07,0);a.rotation.z=-sd*.35;g.add(a);const t=new THREE.Mesh(new THREE.CylinderGeometry(.009,.012,.08,8),br);t.position.set(sd*.12,.12,0);t.rotation.z=-sd*1.0;g.add(t);
+   const t2=new THREE.Mesh(new THREE.CylinderGeometry(.008,.011,.07,8),br);t2.position.set(sd*.06,.15,0);t2.rotation.z=sd*.3;g.add(t2);const bell=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),m(0xe2b04e,{metalness:.6,roughness:.3}));bell.position.set(sd*.1,0,.02);g.add(bell)}}
+ else if(st.wear==='crown'){const gd=m(0xffd060,{metalness:.5,roughness:.3,emissive:0xffb020,emissiveIntensity:.9});const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),gd);bd.rotation.y=Math.PI/2;g.add(bd);
+  const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.03:.07;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}sh.closePath();
+  const st_=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.015,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:1}),gd);st_.position.set(0,.14,-.008);g.add(st_);const pl=new THREE.PointLight(0xffd070,.6,1.5);pl.position.set(0,.14,.1);g.add(pl)}
+ g.traverse(o=>{if(o.material)o.material.side=THREE.DoubleSide});WEAR=g;scene.add(g)}
+const _hv=new THREE.Vector3(),_ev=new THREE.Vector3(),_up=new THREE.Vector3(),_q=new THREE.Quaternion(),_qy=new THREE.Quaternion();
+function wearFollow(){if(!WEAR)return;const hb=J.g.getObjectByName('Head'),he=J.g.getObjectByName('head_end');if(!hb||!he){WEAR.visible=false;return}WEAR.visible=true;
+ hb.getWorldPosition(_hv);he.getWorldPosition(_ev);_up.subVectors(_ev,_hv);const len=_up.length()||.2;_up.normalize();
+ _q.setFromUnitVectors(new THREE.Vector3(0,1,0),_up);_qy.setFromAxisAngle(new THREE.Vector3(0,1,0),P.head);WEAR.quaternion.copy(_q).multiply(_qy);
+ WEAR.position.copy(_ev).addScaledVector(_up,-len*.22);}
+function sparkleShow(){const cx=P.pos.x,cz=P.pos.z,cols=[0xffd76a,0xff5f8f,0x7fe6ff,0xffffff,0x9dff8a,0xc79bff];let k=0;
+ const one=()=>{const x=cx+(Math.random()-.5)*10,y=7+Math.random()*5,z=cz-3-Math.random()*6,c=new THREE.Color(cols[k++%cols.length]);
+  for(let i=0;i<90&&FW.length<FWN;i++){const u=Math.random()*2-1,a=Math.random()*6.283,ss=Math.sqrt(1-u*u),v=5+Math.random()*3;FW.push({p:new THREE.Vector3(x,y,z),v:new THREE.Vector3(ss*Math.cos(a)*v,u*v,ss*Math.sin(a)*v),l:1.5,c})}
+  try{if(!MUTED&&AC&&AC.state==='running'){const a=AC,t=a.currentTime,b=a.createBuffer(1,a.sampleRate*.4|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const sn=a.createBufferSource(),gn=a.createGain();gn.gain.value=.25;sn.buffer=b;sn.connect(gn);gn.connect(a.destination);sn.start(t)}}catch(e){}};
+ for(let i=0;i<8;i++)setTimeout(one,i*420)}
+wearUpd();
+function celebrate(){if($('cele'))return;paused=true;
+ const el=document.createElement('div');el.id='cele';const txt='Merry Christmas';
+ el.innerHTML='<canvas></canvas><div class="mc">'+[...txt].map((c,i)=>c===' '?'<span class="sp"> </span>':`<span style="animation-delay:${(.6+i*.11).toFixed(2)}s,${(1.3+i*.11).toFixed(2)}s">${c}</span>`).join('')+'</div><div class="sub">🎄 모든 미션 완료! 🎄<br><small style="font-size:.75em;opacity:.9">지나와 함께한 크리스마스 거리</small></div><div class="tap">화면을 누르면 계속해요</div>';
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+ const cv=el.querySelector('canvas'),g=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;const rs=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};rs();addEventListener('resize',rs);
+ const P=[],R2=[],COLS=['#ffd76a','#ff5f8f','#7fe6ff','#ffffff','#9dff8a','#c79bff','#ff9a3c','#e8344e'];let t0=performance.now(),last=t0,next=0,alive=true;
+ const pop=big=>{if(MUTED||!AC||AC.state!=='running')return;try{const a=AC,t=a.currentTime,b=a.createBuffer(1,a.sampleRate*.5|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const sn=a.createBufferSource(),f=a.createBiquadFilter(),gn=a.createGain();f.type='lowpass';f.frequency.value=big?900:1400;gn.gain.value=big?.35:.22;sn.buffer=b;sn.connect(f);f.connect(gn);gn.connect(a.destination);sn.start(t)}catch(e){}};
+ const boom=(x,y,c,big)=>{const n=big?140:90,sp=(big?7.5:5.5)*dpr,c2=COLS[Math.random()*COLS.length|0];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.35+Math.random()*.75);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.010+Math.random()*.012,c:Math.random()<.3?c2:c,s:(1.2+Math.random()*1.6)*dpr,tw:Math.random()<.35})}
+  for(let i=0;i<24;i++){const a=i/24*6.283;P.push({x,y,vx:Math.cos(a)*sp*1.15,vy:Math.sin(a)*sp*1.15,l:1,d:.016,c:'#fff',s:2.2*dpr,tw:false})}pop(big)};
+ const launch=()=>{const x=(.12+Math.random()*.76)*W,ty=(.12+Math.random()*.38)*H;R2.push({x,y:H,vy:-(H-ty)/42,ty,c:COLS[Math.random()*COLS.length|0],big:Math.random()<.35})};
+ if(!MUTED&&AC&&AC.state==='running'){const a=AC,t=a.currentTime;[523,659,784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),gn=a.createGain();o.type='triangle';o.frequency.value=f;gn.gain.setValueAtTime(0,t+i*.12);gn.gain.linearRampToValueAtTime(.12,t+i*.12+.03);gn.gain.exponentialRampToValueAtTime(.001,t+i*.12+1.4);o.connect(gn);gn.connect(a.destination);o.start(t+i*.12);o.stop(t+i*.12+1.5)})}
+ for(let i=0;i<4;i++)setTimeout(()=>boom((.2+.6*Math.random())*W,(.18+.3*Math.random())*H,COLS[i%COLS.length],true),i*220);
+ const loop=now=>{if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t1=(now-t0)/1000;
+  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  next-=dt;if(next<0){next=t1<6?.28+Math.random()*.25:.6+Math.random()*.6;launch();if(Math.random()<.4)launch()}
+  for(let i=R2.length-1;i>=0;i--){const r=R2[i];r.y+=r.vy*dt*60;g.fillStyle=r.c;g.beginPath();g.arc(r.x,r.y,2.4*dpr,0,7);g.fill();g.fillStyle='rgba(255,220,150,.5)';g.fillRect(r.x-1*dpr,r.y,2*dpr,14*dpr);if(r.y<=r.ty){boom(r.x,r.y,r.c,r.big);R2.splice(i,1)}}
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.vx*=.985;q.vy=q.vy*.985+.06*dpr;q.x+=q.vx;q.y+=q.vy;q.l-=q.d;if(q.l<=0){P.splice(i,1);continue}
+   const a=q.tw?(Math.sin(now/40+i)*.5+.5)*q.l:q.l;g.globalAlpha=a;g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.s*(.6+q.l*.6),0,7);g.fill()}
+  g.globalAlpha=1;requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ let can=false,done=false;setTimeout(()=>can=true,2500);
+ const end=()=>{if(!can||done)return;done=true;el.classList.remove('on');setTimeout(()=>{alive=false;el.remove();removeEventListener('resize',rs);paused=false;finale()},600)};
+ el.addEventListener('click',end);setTimeout(()=>{can=true;end()},12000)}
 function finale(){show('crowd',`<h2>모두 함께, 메리 크리스마스!</h2><p>코코아부터 눈 덮인 마을까지, 크리스마스 거리를 모두 걸었어요. 이제 밤하늘에 불꽃이 올라가고 거리의 전구가 더 빠르게 반짝여요.</p>${back('계속 산책하기')}<button class="opt" data-a="reset">처음부터 다시</button>`)}
 const SCN={
  cocoa:()=>show('cocoa',`<h2>코코아 코너</h2><p>창가 자리, 김이 오르는 머그잔을 두 손으로 감싸요. 뭘 마실까?</p><div class="opts">${['마시멜로 코코아','페퍼민트 라떼','시나몬 밀크티'].map(v=>btn('drink',v)).join('')}</div>`),
@@ -593,7 +654,7 @@ const SCN={
  candy:()=>{const b=[];if(!st.gift)b.push(st.stars>=8?btn('buy',0,'별 8개로 캔디케인 사기'):'');b.push(btn('look',0,'사탕 구경하기'));show('candy',`<h2>캔디케인 가게</h2><p>빨강 하양 줄무늬 사탕이 유리병마다 가득해요.${st.gift?'':st.stars>=8?' 별 8개면 훈이에게 줄 캔디케인을 살 수 있어요.':` 별 8개를 모으면 훈이에게 줄 캔디케인을 살 수 있어요. 지금 ${st.stars}개.`}</p><div class="opts">${b.join('')}</div>`)},
  tree:()=>show('treesnow',`<h2>광장 트리</h2><p>눈송이가 반짝이는 커다란 트리. 소원 카드를 하나 걸 수 있어요.${st.wishes.length?` 지금 ${st.wishes.length}개가 걸려 있어요.`:''}</p><div class="opts">${['훈이와 첫눈 같이 보기','새 노래가 많은 사람에게 닿기','모두가 따뜻한 겨울 보내기'].map(w=>btn('wish',w)).join('')}</div><label class="lab" for="wtxt">직접 쓰기</label><div class="row"><input id="wtxt" maxlength="30" placeholder="나만의 소원" autocomplete="off"><button class="opt main" data-a="wish" data-v="custom">걸기</button></div>`),
  snowman:()=>show('plaza',`<h2>눈사람 친구들</h2><p>아이들이 광장에서 눈사람을 만들고 있어요. 지나도 도와줄까요?</p><div class="opts">${btn('snow',0,'빨간 목도리 둘러 주기')}${btn('snow',1,'눈덩이 하나 더 굴리기')}</div>`),
- market:()=>show('market',`<h2>크리스마스 마켓</h2><p>나무 노점마다 별 장식과 오너먼트가 반짝여요.</p><div class="opts">${btn('mk',0,'별 오너먼트 구경하기')}${btn('mk',1,'따뜻한 핫초코 한 잔')}</div>`),
+ market:()=>show('market',`<h2>크리스마스 마켓</h2><p>나무 노점마다 별 장식과 오너먼트가 반짝여요.</p><div class="opts">${btn('shop',0,'⭐ 별 가게 열기')}${btn('mk',0,'별 오너먼트 구경하기')}${btn('mk',1,'따뜻한 핫초코 한 잔')}</div>`),
  tunnel:()=>show('tunnel',`<h2>캔디케인 터널</h2><p>줄무늬 아치에 불빛이 가득! 여기서 사진 한 장 찍을까요?</p><div class="opts">${btn('photo','open','두 팔 벌리기')}${btn('photo','wave','손 흔들기')}${btn('photo','v','브이')}</div>`),
  village:()=>show('village',`<h2>눈 덮인 마을</h2><p>거리 끝에서 눈 덮인 마을로 길이 이어져요.</p><div class="opts">${btn('look2',0,'마을 내려다보기')}</div>`)};
 const ACT={
@@ -608,6 +669,17 @@ const ACT={
   st.wishes.push(v);if(st.wishes.length>14)st.wishes.shift();placeWish(st.wishes.length-1);setVid('treejoy');
   text(`<h2>소원이 걸렸어요</h2><p>“${esc(v)}” 카드가 트리에 반짝 걸렸어요.</p><ul class="wl">${st.wishes.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${stamp('tree')}${back()}`)},
  snow(v){smScarf.visible=true;text(`<h2>완성!</h2><p>${+v?'지나가 굴린 눈덩이로 눈사람 동생이 생길 것 같아요.':'눈사람 목에 빨간 목도리를 둘러 주니 아이들이 박수를 쳤어요.'}</p>${stamp('snowman')}${back()}`)},
+ shop(){const own=st.inv||{};const rows=SHOP.map((it,i)=>{const n=own[it.id]||0,worn=st.wear===it.id;let act;
+  if(it.wear&&n)act=`<button class="opt sm" data-a="wear" data-v="${it.id}">${worn?'벗기':'쓰기'}</button>`;
+  else if(it.wear&&!n||!it.wear)act=`<button class="opt sm${st.stars>=it.p?'':' dis'}" data-a="buyit" data-v="${i}">⭐${it.p}</button>`;
+  return `<div class="shopit"><span class="ic">${it.ic}</span><span class="nm"><b>${it.n}</b><small>${it.d}${n&&!it.wear?` · ${n}개 있음`:''}${n&&it.wear?' · 가지고 있음':''}</small></span>${act}</div>`}).join('');
+  text(`<h2>⭐ 별 가게</h2><p>모은 별: <b>${st.stars}개</b> · 거리 곳곳의 별을 모아 물건을 사요.</p><div class="shop">${rows}</div>${back('가게 닫기')}`)},
+ buyit(v){const it=SHOP[+v];if(!it)return;if(st.stars<it.p){toast(`별이 ${it.p-st.stars}개 더 필요해요`);return}
+  st.stars-=it.p;st.inv[it.id]=(st.inv[it.id]||0)+1;ding(true);if(it.wear){st.wear=it.id;wearUpd()}save();hud();toast(`${it.n}을(를) 샀어요!`);
+  if(it.id==='fw'){st.inv.fw--;save();closeM();setTimeout(()=>sparkleShow(),300);return}
+  if(it.id==='cocoa'){st.inv.cocoa--;save();text(`<h2>따끈한 핫초코</h2><p>마시멜로가 동동 뜬 핫초코를 마셨어요. 몸이 사르르 녹아요.</p>${btn('shop',0,'가게로 돌아가기')}${back()}`);return}
+  ACT.shop()},
+ wear(v){st.wear=st.wear===v?'':v;wearUpd();save();ACT.shop()},
  mk(v){if(+v)st.warm=Math.min(100,st.warm+40);text(`<h2>${+v?'따끈한 한 잔':'반짝반짝'}</h2><p>${+v?'핫초코 덕분에 몸이 다시 따뜻해졌어요.':'금빛 별 오너먼트가 등불 아래에서 천천히 돌아가요.'}</p>${stamp('market')}${back()}`)},
  photo(v){const url=snapshot(v);setVid(null,url);text(`<h2>찰칵!</h2><p class="hint">사진을 길게 누르면 기기에 따라 저장할 수 있어요.</p>${stamp('tunnel')}${back()}`)},
  look2(){setVid('aerial');text(`<h2>불 켜진 마을</h2><p>작은 지붕마다 불이 켜져 있어요. 오늘 밤은 어디든 따뜻해 보여요.</p>${stamp('village')}${back()}`)},
