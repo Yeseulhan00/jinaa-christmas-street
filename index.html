@@ -649,7 +649,7 @@ function snapshot(pose){setPose(pose);J.legs.forEach(l=>l.rotation.x=0);J.g.rota
  const hi=heroL.intensity;heroL.position.copy(pc.position).add(new THREE.Vector3(0,.6,0));heroL.intensity=7;heroL.distance=9;renderer.render(scene,pc);heroL.intensity=hi;heroL.distance=6;const src=renderer.domElement,s=Math.min(src.width,src.height)*.9;const[c,g]=cnv(600,720);g.fillStyle='#fffaf3';g.fillRect(0,0,600,720);g.drawImage(src,(src.width-s)/2,(src.height-s)/2,s,s,36,36,528,528);
  g.fillStyle='#3a2a48';g.textAlign='center';g.font='50px Jua, sans-serif';g.fillText('Merry Little Us',300,636);g.font='23px "Gowun Dodum", sans-serif';g.fillStyle='#8a6a96';const d=new Date();g.fillText(`Jinaa · ${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} 캔디케인 터널`,300,684);
  setPose(null);return c.toDataURL('image/jpeg',.9)}
-let WEAR=null,CURB='',BAGOPEN=false;
+let WEAR=null,CURB='',BAGOPEN=false,PSTAMP='';
 function makeWear(W_,noLight){const g=new THREE.Group(),m=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
  if(W_==='hat'){const red=m(0xc8102e,{roughness:.85}),wh=m(0xffffff,{roughness:.95});const c=new THREE.Mesh(new THREE.ConeGeometry(.115,.26,24,1,true),red);c.position.set(0,.13,-.01);c.rotation.x=-.35;g.add(c);
   const b=new THREE.Mesh(new THREE.TorusGeometry(.105,.03,10,28),wh);b.rotation.x=Math.PI/2;g.add(b);const bl=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),wh);bl.position.set(0,.235,-.1);g.add(bl)}
@@ -725,10 +725,10 @@ const ACT={
   if(it.wear&&n)act=`<button class="opt sm" data-a="wear" data-v="${it.id}">${worn?'벗기':'쓰기'}</button>`;
   else if(it.wear&&!n||!it.wear)act=`<button class="opt sm${st.stars>=it.p?'':' dis'}" data-a="buyit" data-v="${i}">⭐${it.p}</button>`;
   return `<div class="shopit"><span class="ic">${it.ic}</span><span class="nm"><b>${it.n}</b><small>${it.d}${n&&!it.wear?` · ${n}개 있음`:''}${n&&it.wear?' · 가지고 있음':''}</small></span>${act}</div>`}).join('');
-  text(`<h2>${B?B.n:'⭐ 별 가게'}</h2><p>${B?'노점 주인: "어서 와요! 별로 살 수 있어요."<br>':''}모은 별: <b>${st.stars}개</b></p><div class="shop">${rows}</div>${back('가게 닫기')}`)},
+  const ps=PSTAMP;PSTAMP='';text(`${ps}<h2>${B?B.n:'⭐ 별 가게'}</h2><p>${B?'노점 주인: "어서 와요! 별로 살 수 있어요."<br>':''}모은 별: <b>${st.stars}개</b></p><div class="shop">${rows}</div>${back('가게 닫기')}`)},
  buyit(v){BAGOPEN=false;const it=SHOP[+v];if(!it)return;if(st.stars<it.p){toast(`별이 ${it.p-st.stars}개 더 필요해요`);return}
-  st.stars-=it.p;st.inv[it.id]=(st.inv[it.id]||0)+1;ding(true);if(it.wear){st.wear=it.id;wearUpd()}save();hud();toast(`${it.n}을(를) 샀어요!`);
-  if(it.id==='cocoa'||it.id==='cookie'){st.inv[it.id]--;st.ate=(st.ate||0)+1;save();text(`<h2>${it.id==='cocoa'?'따끈한 핫초코':'바삭바삭 쿠키'}</h2><p>${it.id==='cocoa'?'마시멜로가 동동 뜬 핫초코를 마셨어요. 몸이 사르르 녹아요.':'생강 향이 솔솔 나는 쿠키를 한 입 베어 물었어요.'}</p>${btn('shop',CURB,'가게로 돌아가기')}${back()}`);return}
+  st.stars-=it.p;st.inv[it.id]=(st.inv[it.id]||0)+1;ding(true);if(!st.stamps.market){PSTAMP=stamp('market')}if(it.wear){st.wear=it.id;wearUpd()}save();hud();toast(`${it.n}을(를) 샀어요!`);
+  if(it.id==='cocoa'||it.id==='cookie'){st.inv[it.id]--;st.ate=(st.ate||0)+1;save();const ps=PSTAMP;PSTAMP='';text(`${ps}<h2>${it.id==='cocoa'?'따끈한 핫초코':'바삭바삭 쿠키'}</h2><p>${it.id==='cocoa'?'마시멜로가 동동 뜬 핫초코를 마셨어요. 몸이 사르르 녹아요.':'생강 향이 솔솔 나는 쿠키를 한 입 베어 물었어요.'}</p>${btn('shop',CURB,'가게로 돌아가기')}${back()}`);return}
   ACT.shop(CURB)},
  wear(v){st.wear=st.wear===v?'':v;wearUpd();save();if(BAGOPEN)ACT.bag();else ACT.shop(CURB)},
  usefw(){if(!(st.inv.fw>0))return;st.inv.fw--;save();hud();closeM();setTimeout(()=>sparkleShow(),300)},
