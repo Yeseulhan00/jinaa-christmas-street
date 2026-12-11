@@ -306,6 +306,8 @@ const lanM=new THREE.MeshStandardMaterial({color:0xffb060,emissive:0xff8a30,emis
 for(let z=-149;z>-183;z-=4.5){cat([-9,6.3,z],[9,6.3,z-1],1.4,30,[0xff9a40,0xffd27a,0xd12a3a,0x3fbf7a],.5);for(const t of[.25,.5,.75]){const y=6.3-Math.sin(t*Math.PI)*1.4-.45;add(lanG2,lanM,-9+18*t,y,z-t).scale.y=1.25;LT.add(-9+18*t,y,z-t,0xff9a40,1.4)}}
 const STREES=[],smallOld=new THREE.Group();scene.add(smallOld);const smallTree=(x,z,s=1,cols)=>{STREES.push({x,z,s,v:!!cols,r:R()*6.283});add(new THREE.ConeGeometry(.65*s,1.9*s,10),M(0x1f5e45),x,.95*s+.3,z,smallOld);if(!cols)add(new THREE.CylinderGeometry(.35,.3,.35,10),M(0x8a5a3a),x,.17,z,smallOld)};
 for(let z=-9;z>-100;z-=13){smallTree(-5.5,z);smallTree(5.5,z-6)}
+/* christmas market: trees between the booths */
+for(let i=0;i<4;i++){smallTree(-6.25,-155.25-i*6.5,1.45);smallTree(6.25,-158.25-i*6.5,1.45)}smallTree(-6.6,-148.6,1.05);smallTree(6.6,-151.4,1.05);smallTree(-6.6,-181.2,1.05);smallTree(6.6,-184.2,1.0);
 /* candy street decor */
 const swirl=(()=>{const[c,g]=cnv(128,128);g.fillStyle='#fff';g.fillRect(0,0,128,128);g.translate(64,64);for(let i=0;i<6;i++){g.fillStyle=i%2?'#8fe6cf':'#ff8fb3';g.beginPath();g.moveTo(0,0);for(let t=0;t<1;t+=.02){const a=t*7+i*1.05,r=t*64;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}for(let t=1;t>0;t-=.02){const a=t*7+i*1.05+.5,r=t*64;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill()}return tex(c)})();
 const caneM=M(0xffffff,{map:stripeTex('#e8344e','#ffffff',4),emissive:0x220810});
@@ -730,6 +732,8 @@ const ACT={
  mk(v){if(+v)st.warm=Math.min(100,st.warm+40);text(`<h2>${+v?'따끈한 한 잔':'반짝반짝'}</h2><p>${+v?'핫초코 덕분에 몸이 다시 따뜻해졌어요.':'금빛 별 오너먼트가 등불 아래에서 천천히 돌아가요.'}</p>${stamp('market')}${back()}`)},
  photo(v){const url=snapshot(v);setVid(null,url);text(`<h2>찰칵!</h2><p class="hint">사진을 길게 누르면 기기에 따라 저장할 수 있어요.</p>${stamp('tunnel')}${back()}`)},
  look2(){setVid('aerial');text(`<h2>불 켜진 마을</h2><p>작은 지붕마다 불이 켜져 있어요. 오늘 밤은 어디든 따뜻해 보여요.</p>${stamp('village')}${back()}`)},
+ resetAsk(){text(`<h2>미션을 처음부터 할까요?</h2><p>모은 스탬프와 미션 기록이 모두 지워지고, 거리의 별도 다시 나타나요.</p><p class="hint">가지고 있는 별 개수와 선물상자 속 물건은 그대로 남아요.</p><button class="opt main" data-a="resetMis">네, 처음부터 할게요</button><button class="opt" data-a="close">아니요</button>`)},
+ resetMis(){const keep={stars:st.stars,inv:st.inv,wear:st.wear,ate:st.ate};Object.assign(st,fresh(),keep);STARS.forEach(s=>s.m.visible=true);wishTags.clear();cane.visible=false;smScarf.visible=false;finaleNext=false;save();hud();closeM();toast('미션을 처음부터 다시 시작해요')},
  reset(){Object.assign(st,fresh());STARS.forEach(s=>s.m.visible=true);wishTags.clear();cane.visible=false;smScarf.visible=false;P.pos.set(0,0,4);P.head=Math.PI;camYaw=0;save();hud();closeM();toast('처음부터 다시 걸어요')}};
 MT.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.v)});
 const ZONES=[
@@ -764,7 +768,7 @@ function drawMap(c,full){const g=c.getContext('2d'),W=c.width,H=c.height,u=full?
  return{Y,k,pad}}
 const mini=$('mini');{const pr=Math.min(devicePixelRatio||1,2);mini.width=80*pr;mini.height=190*pr}
 let miniT=0;
-function bigMap(){if(paused)return;show(null,`<h2>지도</h2><canvas id="bigmap" width="680" height="1080"></canvas><div class="legend"><span><i style="background:#e8344e"></i>미션 장소</span><span><i style="background:#f2b632"></i>미션 완료</span><span><i style="background:#ff3d7f;border-radius:2px"></i>지나</span><span><i style="background:#2f8a5f"></i>트리</span></div><p class="hint">거리 이름이나 장소를 누르면 그 거리로 바로 이동해요.</p>${back('지도 닫기')}`);
+function bigMap(){if(paused)return;show(null,`<h2>지도</h2><canvas id="bigmap" width="680" height="1080"></canvas><div class="legend"><span><i style="background:#e8344e"></i>미션 장소</span><span><i style="background:#f2b632"></i>미션 완료</span><span><i style="background:#ff3d7f;border-radius:2px"></i>지나</span><span><i style="background:#2f8a5f"></i>트리</span></div><p class="hint">거리 이름이나 장소를 누르면 그 거리로 바로 이동해요.</p><button class="opt" data-a="resetAsk">🔄 미션 처음부터 다시 하기</button>${back('지도 닫기')}`);
  const c=$('bigmap'),m=drawMap(c,true);c.onclick=e=>{const r=c.getBoundingClientRect(),yy=(e.clientY-r.top)*c.height/r.height,z=8-(c.height-m.pad-yy)/m.k;let k=0;ZONES.forEach((zz,i)=>{if(z<=zz.z+.5)k=i});ACT.goto(k)}}
 mini.onclick=bigMap;
 function musicMenu(){if(paused)return;const zs=ENV.map((e,i)=>[ZONE_SONG[i],e.n]);
