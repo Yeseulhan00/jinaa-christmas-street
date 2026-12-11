@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Jinaa의 크리스마스 거리 3D</title>
 <meta name="claude:search" content="지나 캐릭터로 눈 내리는 3D 크리스마스 거리를 걸어 다니는 산책 게임. 빨간 벽돌 거리, 파스텔 캔디 상점가, 큰 트리와 회전목마가 있는 광장, 크리스마스 마켓, 캔디케인 빛 터널, 눈 덮인 마을을 지나며 장소마다 지나의 영상 장면을 보고 스탬프와 별을 모은다. 꼬마전구와 빛 번짐이 가득한 밤거리.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#b81f37"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="지나 크리스마스"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정한 겨울밤 산책, 지나의 일기 같은 말투
@@ -93,7 +93,7 @@ button{font:inherit;cursor:pointer}
 <div class="joy" id="joy" aria-label="이동 조이스틱"><i id="knob"></i></div>
 <div class="btns"><button id="jump">점프</button><button id="act" class="act">들어가기</button></div>
 <div class="tip" id="tip">빈 화면을 좌우로 끌면 시점이 돌아가요</div>
-<div class="toast" id="toast"></div><div class="fade" id="fade"></div><div class="zb" id="zb"><b></b><span></span></div><canvas id="mini" width="160" height="380" aria-label="작은 지도, 누르면 큰 지도"></canvas><button id="minitog" aria-label="지도 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="cl" d="M9 6l6 6-6 6"/><path class="op" d="M3.5 6.5l5-2 7 2 5-2v13l-5 2-7-2-5 2z" fill="none"/><path class="op" d="M8.5 4.5v13M15.5 6.5v13"/></svg></button>
+<div class="toast" id="toast"></div><div class="fade" id="fade"></div><div class="zb" id="zb"><b></b><span></span></div><canvas id="mini" width="160" height="380" aria-label="작은 지도, 누르면 큰 지도"></canvas><button id="minitog" aria-label="지도 접기"><svg class="cl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 6.5l5-2 7 2 5-2v13l-5 2-7-2-5 2z"/><path d="M8.5 4.5v13M15.5 6.5v13"/></svg></button>
 
 <style>
 .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(14,10,36,.55);padding:14px;z-index:5}
@@ -123,7 +123,7 @@ button{font:inherit;cursor:pointer}
 .zone b{display:block;font:16px 'Jua',sans-serif;padding:7px 10px 1px}.zone small{display:block;font-size:12.5px;color:#8a7a96;padding:0 10px 8px;line-height:1.35}
 .zone.here{outline:3px solid #ff7fae}.zone.here::after{content:'지금 여기';position:absolute;top:6px;left:6px;background:#ff7fae;color:#fff;font:12px 'Jua',sans-serif;padding:2px 8px;border-radius:9px}
 .zone:focus-visible{outline:3px solid #7ee0c3}
-.mini,#minitog{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(50% - 95px*1.1 - 42px);width:40px;height:34px;border-radius:12px;border:2px solid #f2cf7a;background:linear-gradient(180deg,#2f8a5f,#1d5b3e);color:#fff;display:grid;place-items:center;z-index:3;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}#minitog svg{width:20px;height:20px}#minitog .op{display:none}body.minioff #minitog .cl{display:none}body.minioff #minitog .op{display:block}body.minioff #mini{display:none}body.minioff #minitog{top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:14px}#mini{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-55%);width:80px;height:190px;border-radius:14px;background:rgba(25,20,55,.6);border:1px solid rgba(255,255,255,.25);z-index:2;cursor:pointer;touch-action:manipulation}
+.mini,#minitog{position:fixed;right:calc(max(10px,env(safe-area-inset-right)) + 78px);top:calc(50% - 9.5px);transform:translateY(-50%);width:24px;height:64px;border-radius:12px 0 0 12px;border:2px solid #f2cf7a;border-right:none;background:linear-gradient(90deg,#2a7a52,#1d5b3e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:3;cursor:pointer;box-shadow:-3px 3px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent;padding:0}#minitog svg{width:16px;height:16px}#minitog svg.op{display:none}body.minioff #minitog svg.cl{display:none}body.minioff #minitog svg.op{display:block}body.minioff #mini{display:none}body.minioff #minitog{right:0;width:38px;height:72px;border-radius:14px 0 0 14px}body.minioff #minitog svg{width:20px;height:20px}#mini{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-55%);width:80px;height:190px;border-radius:14px;background:rgba(25,20,55,.6);border:1px solid rgba(255,255,255,.25);z-index:2;cursor:pointer;touch-action:manipulation}
 #bigmap{display:block;width:100%;height:auto;border-radius:14px;background:#1d1a44;margin-bottom:8px;cursor:pointer;touch-action:manipulation}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:#6a5a76;margin-bottom:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .zb{position:fixed;left:50%;top:24%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;z-index:3;width:90%;text-shadow:0 2px 12px rgba(0,0,0,.6)}
@@ -155,9 +155,9 @@ try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x4a3d78);scene.fog=new THREE.FogExp2(0x8a6f96,0.014);
 const cam=new THREE.PerspectiveCamera(60,1,.1,900);
-const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,cam));
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:(devicePixelRatio||1)>1.5?2:4}));composer.addPass(new RenderPass(scene,cam));
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.75,.5,.88);composer.addPass(bloom);composer.addPass(new OutputPass());
-let HQ=true,T=0,paused=true,seed=7;
+let PRCAP=1.25,PRMAX=1.25,HQ=true,T=0,paused=true,seed=7;
 const R=()=>(seed=seed*16807%2147483647,(seed-1)/2147483646);
 const KEY='jinaa-xmas-3d-v1';
 
@@ -484,7 +484,7 @@ const fwPts=new THREE.Points(fwG,new THREE.PointsMaterial({size:1.1,map:glowTex,
 const noteTex=(()=>{const[c,g]=cnv(64,64);g.font='52px Jua, sans-serif';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText('♪',32,34);return tex(c)})();const NOTES=[];
 
 /* ---------- lights near player ---------- */
-const PL=[];for(let i=0;i<6;i++){const l=new THREE.PointLight(0xffc27a,4.5,12,1.6);scene.add(l);PL.push(l)}
+const PL=[];for(let i=0;i<4;i++){const l=new THREE.PointLight(0xffc27a,4.5,12,1.6);scene.add(l);PL.push(l)}
 const PLR=11,slot=PL.map(()=>null);
 function lightPool(){const near=LAMPS.filter(l=>l.distanceTo(P.pos)<PLR);
  PL.forEach((l,i)=>{if(slot[i]&&!near.includes(slot[i]))slot[i]=null});
@@ -536,7 +536,7 @@ let zoneShown=-1;
 function zoneBanner(){let k=0;ZB.forEach((b,i)=>{if(P.pos.z<b)k=i+1});if(k!==zoneShown&&!paused){zoneShown=k;const el=$('zb');el.querySelector('b').textContent=ENV[k].n;el.querySelector('span').textContent=ENV[k].d+(BGM.on?`  ·  ♪ ${SONGS[BGM.mode==='auto'?ZONE_SONG[k]:BGM.fixed].t}`:'');bgmZone(k);el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}}
 
 /* ---------- loop ---------- */
-function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,HQ?1.5:1);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();PU.scale.value=h*pr*.5}
+function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,PRMAX);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();PU.scale.value=h*pr*.5}
 addEventListener('resize',resize);resize();
 function near(){let b=null,bd=3.1;for(const s of SP){const d=Math.hypot(s.x-P.pos.x,s.z-P.pos.z);if(d<bd){bd=d;b=s}}if(P.pos.z<-147&&P.pos.z>-184){let d2=2.4;for(const B of BOOTHS){if(B.x===undefined)continue;const d=Math.hypot(B.x-P.pos.x,B.z-P.pos.z);if(d<d2&&d<bd){d2=d;bd=d;b=B}}}return b}
 function circleBlock(cx,cz,r){const dx=P.pos.x-cx,dz=P.pos.z-cz,d=Math.hypot(dx,dz);if(d<r){P.pos.x=cx+dx/d*r;P.pos.z=cz+dz/d*r}}
@@ -557,7 +557,9 @@ function update(dt){
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const tgt=new THREE.Vector3(),camPos=new THREE.Vector3(0,3,9);let last=performance.now(),fwT=1,actName='';
 let GH=0;function groundH(x,z){if(z>-243.3||z<-247.6||x<-16.2||x>20.2)return 0;if(x<-15)return .45*(x+16.2)/1.2;if(x>19)return .45*(20.2-x)/1.2;return .45}
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;PU.t.value=T;PU.tw.value=FEST>0?7:(st.done?5:2.4);PU.gold.value+=((FEST>0?1:0)-PU.gold.value)*Math.min(1,dt*2);
+let lastF=0,perfAcc=0,perfN=0,perfLow=0;
+function frame(now){const fmin=paused?120:33;if(now-lastF<fmin-2){requestAnimationFrame(frame);return}const fdt=now-lastF;lastF=now;if(!paused&&fdt<400){perfAcc+=fdt;perfN++;if(perfN>=60){const avg=perfAcc/perfN;perfAcc=perfN=0;if(avg>45&&PRMAX>.8){PRMAX=Math.max(.8,PRMAX-.2);resize()}else if(avg<36&&PRMAX<PRCAP){PRMAX=Math.min(PRCAP,PRMAX+.1);resize()}}}
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;PU.t.value=T;PU.tw.value=FEST>0?7:(st.done?5:2.4);PU.gold.value+=((FEST>0?1:0)-PU.gold.value)*Math.min(1,dt*2);
  if(!paused)update(dt);
  {const gh=groundH(P.pos.x,P.pos.z);GH+=(gh-GH)*Math.min(1,dt*14);}J.g.position.set(P.pos.x,P.y+GH,P.pos.z);J.g.rotation.y=P.head;if(JUNH)JUNH.m.update(dt);if(CARN){CARN.r.rotation.y+=dt*.42;CARN.h.forEach((h,i)=>h.position.y=CARN.y0[i]+Math.sin(T*2.2+i*1.7)*.2)}if(J.glb){const G=J.glb,w=P.moving&&P.y===0&&!paused?1:0;G.wW+=(w-G.wW)*Math.min(1,dt*8);G.a.Walk.setEffectiveWeight(G.wW);G.a.Idle.setEffectiveWeight(1-G.wW);G.a.Walk.timeScale=G.hf?1.25:1.75;G.m.update(dt)}else{animate(J,P.ph,P.moving&&P.y===0,dt);J.g.position.y+=P.moving?Math.abs(Math.sin(P.ph))*.03:0}
  if(st.warm<15)J.g.position.x+=Math.sin(T*45)*.006;
@@ -580,7 +582,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;PU.t.v
  if(HQ)composer.render();else renderer.render(scene,cam);
  $('wbar').style.width=st.warm+'%';$('warm').classList.toggle('low',st.warm<25);
  const ns=paused?null:near(),nm=ns?ns.n:'';if(nm!==actName){actName=nm;$('act').classList.toggle('ready',!!ns);$('act').textContent=ns?ns.n:'들어가기'}
- nextHint();zoneName();miniT-=dt;if(miniT<0&&typeof drawMap==='function'){miniT=.06;drawMap(mini,false)}requestAnimationFrame(frame)}
+ nextHint();zoneName();miniT-=dt;if(miniT<0&&!document.body.classList.contains('minioff')&&typeof drawMap==='function'){miniT=.15;drawMap(mini,false)}requestAnimationFrame(frame)}
 const ZCOL=['#d9a441','#ff7fae','#6f8cff','#f08a3c','#e8344e','#7fb8ff'];let zNow=-1;function zoneName(){const k=zIdx();if(k===zNow)return;zNow=k;if(D2BUILT)d2Vis(k);$('znm').textContent=ENV[k].n;$('zsub').textContent=ENV[k].d;$('zname').style.setProperty('--zc',ZCOL[k])}
 let lastHint='';function nextHint(){const s=SP.find(s=>!st.stamps[s.id]);const t=s?`다음: ${s.n} · ${Math.round(Math.hypot(s.x-P.pos.x,s.z-P.pos.z))}m`:'스탬프 모두 모음!';if(t!==lastHint){lastHint=t;$('next').textContent=t}}
 
@@ -606,6 +608,7 @@ function bgmPlay(idx){const a=ac();if(!a)return;bgmInit();if(!BGM.el)return;if(B
  const go=()=>{if(tok!==BGM.tok)return;const id=SONGS[idx].id;el.src=BLOB[id]||`music/${id}.mp3`;const p=el.play();clearTimeout(bgmWatch);bgmWatch=setTimeout(()=>{if(tok===BGM.tok&&BGM.on&&el.readyState<3){const s2=BLOB[id]||`music/${id}.mp3`;el.src=s2;el.play().catch(()=>{BGM.stuck=true})}},6000);if(p)p.catch(()=>{BGM.stuck=true});g.gain.cancelScheduledValues(a.currentTime);g.gain.setTargetAtTime(BGM.duck?0:.8,a.currentTime+.05,.6)};
  if(BGM.cur>=0&&!el.paused){g.gain.cancelScheduledValues(a.currentTime);g.gain.setTargetAtTime(0,a.currentTime,.2);setTimeout(go,650)}else go();BGM.cur=idx;musChip()}
 function bgmStop(){BGM.tok++;if(BGM.g&&AC){BGM.g.gain.cancelScheduledValues(AC.currentTime);BGM.g.gain.setTargetAtTime(0,AC.currentTime,.3)}const e=BGM.el;if(e)setTimeout(()=>{if(!BGM.on)e.pause()},1200);BGM.cur=-1;musChip()}
+document.addEventListener('visibilitychange',()=>{if(!BGM.el)return;if(document.hidden){BGM.bgPaused=!BGM.el.paused;try{BGM.el.pause()}catch(e){}if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else if(BGM.bgPaused&&!MUTED){BGM.bgPaused=false;if(AC)AC.resume().catch(()=>{});BGM.el.play().catch(()=>{BGM.stuck=true})}});
 const kickAudio=()=>{if(MUTED)return;if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(!BGM.on){setMusic(true);return}if(BGM.el&&(BGM.el.paused||BGM.stuck)){if(BGM.cur>=0){BGM.stuck=false;BGM.el.play().catch(()=>{BGM.stuck=true})}else bgmZone()}else if(!BGM.el)bgmZone()};
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,kickAudio,true));
 function bgmDuck(d){BGM.duck=d;if(BGM.g&&AC)BGM.g.gain.setTargetAtTime(d?0:.8,AC.currentTime,.25)}
@@ -655,7 +658,7 @@ function makeWear(W_,noLight){const g=new THREE.Group(),m=(c,o)=>new THREE.MeshS
    const t2=new THREE.Mesh(new THREE.CylinderGeometry(.008,.011,.07,8),br);t2.position.set(sd*.06,.15,0);t2.rotation.z=sd*.3;g.add(t2);const bell=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),m(0xe2b04e,{metalness:.6,roughness:.3}));bell.position.set(sd*.1,0,.02);g.add(bell)}}
  else if(W_==='crown'){const gd=m(0xffd060,{metalness:.5,roughness:.3,emissive:0xffb020,emissiveIntensity:.9});const bd=new THREE.Mesh(new THREE.TorusGeometry(.1,.012,8,24,Math.PI),gd);g.add(bd);
   const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.03:.07;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}sh.closePath();
-  const st_=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.015,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:1}),gd);st_.position.set(0,.14,-.008);g.add(st_);if(!noLight){const pl=new THREE.PointLight(0xffd070,.6,1.5);pl.position.set(0,.14,.1);g.add(pl)}}
+  const st_=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.015,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:1}),gd);st_.position.set(0,.14,-.008);g.add(st_);}
  g.traverse(o=>{if(o.material)o.material.side=THREE.DoubleSide});return g}
 function wearUpd(){if(WEAR){scene.remove(WEAR);WEAR=null}if(!st.wear)return;WEAR=makeWear(st.wear);scene.add(WEAR)}
 const _hv=new THREE.Vector3(),_ev=new THREE.Vector3(),_up=new THREE.Vector3(),_q=new THREE.Quaternion(),_qy=new THREE.Quaternion();
@@ -770,7 +773,7 @@ const mini=$('mini');{const pr=Math.min(devicePixelRatio||1,2);mini.width=80*pr;
 let miniT=0;
 function bigMap(){if(paused)return;show(null,`<h2>지도</h2><canvas id="bigmap" width="680" height="1080"></canvas><div class="legend"><span><i style="background:#e8344e"></i>미션 장소</span><span><i style="background:#f2b632"></i>미션 완료</span><span><i style="background:#ff3d7f;border-radius:2px"></i>지나</span><span><i style="background:#2f8a5f"></i>트리</span></div><p class="hint">거리 이름이나 장소를 누르면 그 거리로 바로 이동해요.</p><button class="opt" data-a="resetAsk">🔄 미션 처음부터 다시 하기</button>${back('지도 닫기')}`);
  const c=$('bigmap'),m=drawMap(c,true);c.onclick=e=>{const r=c.getBoundingClientRect(),yy=(e.clientY-r.top)*c.height/r.height,z=8-(c.height-m.pad-yy)/m.k;let k=0;ZONES.forEach((zz,i)=>{if(z<=zz.z+.5)k=i});ACT.goto(k)}}
-mini.onclick=bigMap;{const setMini=off=>{document.body.classList.toggle('minioff',off);$('minitog').setAttribute('aria-label',off?'지도 펼치기':'지도 접기');try{localStorage.setItem('jinaMini',off?'1':'0')}catch(e){}};let off0=false;try{off0=localStorage.getItem('jinaMini')==='1'}catch(e){}setMini(off0);$('minitog').onclick=e=>{e.stopPropagation();setMini(!document.body.classList.contains('minioff'))}}
+mini.onclick=bigMap;{const setMini=off=>{document.body.classList.toggle('minioff',off);$('minitog').setAttribute('aria-label',off?'지도 펼치기':'지도 접기');try{localStorage.setItem('jinaMini2',off?'1':'0')}catch(e){}};let off0=true;try{off0=localStorage.getItem('jinaMini2')!=='0'}catch(e){}setMini(off0);$('minitog').onclick=e=>{e.stopPropagation();setMini(!document.body.classList.contains('minioff'))}}
 function musicMenu(){if(paused)return;const zs=ENV.map((e,i)=>[ZONE_SONG[i],e.n]);
  show(null,`<h2>지나 노래</h2><p>${BGM.mode==='auto'?'거리를 옮길 때마다 그 거리 노래로 바뀌어요.':'고른 노래를 계속 들어요.'}</p><div class="songs"><button class="opt song${BGM.on&&BGM.mode==='auto'?' on':''}" data-a="song" data-v="auto"><span>거리마다 자동으로</span><small>추천</small></button>${SONGS.map((s,i)=>{const z=zs.filter(x=>x[0]===i).map(x=>x[1]);return`<button class="opt song${BGM.on&&BGM.mode==='fixed'&&BGM.fixed===i?' on':''}" data-a="song" data-v="${i}"><span>${esc(s.t)}</span><small>${z.length?z.join(', '):'자유 선곡'}</small></button>`}).join('')}<button class="opt song" data-a="song" data-v="off"><span>노래 끄기</span></button></div>${back('닫기')}`)}
 ACT.song=v=>{if(v==='off'){setMusic(false);toast('노래를 껐어요')}else if(v==='auto'){BGM.mode='auto';BGM.on=true;bgmZone();toast('거리마다 노래가 바뀌어요')}else{BGM.mode='fixed';BGM.fixed=+v;BGM.on=true;bgmPlay(+v);toast('♪ '+SONGS[+v].t)}closeM()};
@@ -801,7 +804,7 @@ fetch('station.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(at
  const g=new THREE.Group();const parts=[[lo,0],[te,-4.9],[ca,-11],[ca.clone(),-18.4],[ca.clone(),-25.8]];
  for(const[o,x]of parts){o.position.set(x,0,0);o.rotation.set(0,0,0);g.add(o)}
  g.position.set(-120,0,-249.5);scene.add(g);
- const hl=new THREE.PointLight(0xffd59a,0,22,1.6);g.add(hl);hl.position.set(4,2.2,0);
+ const hl={intensity:0};
  const sl=lab('🚂 눈마을 기차역');sl.position.set(-10.5,7.8,-245.4);scene.add(sl);
  TRAIN={g,hl,x:-120,v:14,st:'in',wait:0,puff:0,whistled:false};
  const sm=(()=>{const[c,gg]=cnv(64,64);const r=gg.createRadialGradient(32,32,2,32,32,30);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');gg.fillStyle=r;gg.fillRect(0,0,64,64);return tex(c)})();
