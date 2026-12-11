@@ -611,7 +611,7 @@ function zIdx(){let k=0;ZB.forEach((b,i)=>{if(P.pos.z<b)k=i+1});return k}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 function muteUI(){const th=$('taphint');if(th&&MUTED)th.classList.add('hide');document.querySelectorAll('.mutebtn').forEach(b=>{if(!b.firstChild)b.innerHTML=SPK;b.classList.toggle('off',MUTED);b.setAttribute('aria-label',MUTED?'소리 켜기':'소리 끄기')})}
 function setMute(m){MUTED=m;try{localStorage.setItem('jinaMute',m?'1':'0')}catch(e){}muteUI();
- document.querySelectorAll('video,audio').forEach(v=>{if(v!==BGM.el)v.muted=true});
+ document.querySelectorAll('video').forEach(v=>{v.muted=m||v.hasAttribute('autoplay')});
  if(m){if(BGM.el){try{BGM.el.pause()}catch(e){}}BGM.cur=-1;if(AC&&AC.state==='running')AC.suspend().catch(()=>{});toast('소리를 껐어요')}
  else{ac();BGM.cur=-1;if(BGM.on)bgmZone();else setMusic(true);toast('소리를 켰어요')}}
 function bgmZone(k){if(!BGM.on)return;const z=k===undefined?zIdx():k;bgmPlay(BGM.mode==='auto'?ZONE_SONG[z]:BGM.fixed);if(BGM.mode==='auto')setTimeout(()=>prefetchAround(z),1500)}
@@ -631,7 +631,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const btn=(a,v,l)=>`<button class="opt" data-a="${a}" data-v="${esc(v)}">${esc(l===undefined?v:l)}</button>`;
 const back=l=>`<button class="opt main" data-a="close">${l||'다시 거리로'}</button>`;
 function setVid(n,img){const old=MV.querySelector('video');if(old)old.pause();if(img){MV.innerHTML=`<img class="pic" src="${img}" alt="캔디케인 터널에서 찍은 지나의 폴라로이드 사진">`;return}
- if(!n){MV.innerHTML='';return}MV.innerHTML=`<video src="${n}.mp4" poster="${n}.jpg" playsinline loop preload="auto"></video>`;const v=MV.querySelector('video');v.volume=.85;const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})});bgmDuck(true)}
+ if(!n){MV.innerHTML='';return}MV.innerHTML=`<video src="${n}.mp4" poster="${n}.jpg" playsinline loop preload="auto"></video>`;const v=MV.querySelector('video');v.volume=.85;v.muted=MUTED;const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})});bgmDuck(true)}
 let HP=false,IGP=0;addEventListener('popstate',()=>{if(IGP>0){IGP--;return}if(HP){HP=false;if(MOD.classList.contains('show'))closeM()}});
 function show(vid,html){if(!HP){try{history.pushState({jm:1},'');HP=true}catch(e){}}paused=true;IN.x=IN.y=0;KB.u=KB.d=KB.l=KB.r=0;if(vid!==undefined)setVid(vid);MT.innerHTML=html;MOD.classList.add('show');MOD.querySelector('.box').scrollTop=0}
 function text(html){MT.innerHTML=html}
