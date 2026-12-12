@@ -32,7 +32,7 @@ body.riding #joy,body.riding #jump,body.riding #act,body.riding #mini,body.ridin
 
 #trainui{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s}
 body.riding #trainui{opacity:1}
-#rideX{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);left:12px;z-index:7;width:46px;height:46px;border-radius:50%;border:2px solid #f2cf7a;background:linear-gradient(180deg,#e8344e,#b81f37);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:pointer;padding:0}#rideX svg{width:22px;height:22px}body.riding #rideX{display:grid}
+#rideX{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);right:12px;z-index:7;width:46px;height:46px;border-radius:50%;border:2px solid #f2cf7a;background:linear-gradient(180deg,#e8344e,#b81f37);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:pointer;padding:0}#rideX svg{width:22px;height:22px}body.riding #rideX{display:grid}
 #trainui .rock{background:url(train_interior.webp) center 40%/cover no-repeat}
 body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a2a10;border:2px solid #8a6020;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #trainui .lamp{position:absolute;top:2.2%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0,#ffd27a 35%,rgba(255,190,90,.25) 60%,transparent 72%);animation:lampf 3s ease-in-out infinite}
@@ -152,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122100';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122105';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
