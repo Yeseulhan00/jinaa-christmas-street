@@ -116,19 +116,100 @@ for x in [CX0 + i * (CX1 - CX0) / 4 for i in range(5)]:
     st.append(box(.12, .1, pw - 1.4, (x, .45 + 3.1, pz + .2), IRON))
 st.append(gable(pw + .6, CX1 - CX0 + .8, .9, ((CX0 + CX1) / 2, .45 + 3.15, pz + .2), mat('canopy', 0x2e5a44, .6)))
 st.append(gable(pw + .7, CX1 - CX0 + .9, .95, ((CX0 + CX1) / 2, .45 + 3.22, pz + .2), SNOW))
-# benches + lamp posts + wreath garland on canopy edge
-for bx in (-1.5, 6.5):
-    st += [box(2.2, .08, .5, (bx, .45 + .48, PZ0 - 1.2), WOOD), box(2.2, .5, .08, (bx, .45 + .78, PZ0 - .98), WOOD)]
-    for s in (-1, 1): st.append(box(.08, .5, .5, (bx + s * 1.0, .45 + .24, PZ0 - 1.15), IRON))
+# ---------- realistic props: cast-iron benches, victorian lamp posts, lush garland, planters, luggage cart, sled ----------
+LEATH = mat('leather', 0x7a4a2a, .55); LEATH2 = mat('leather2', 0x2f4f6f, .55); BRASS = mat('brass', 0xd9a944, .28, .85)
+OAK = mat('oak', 0x9a6438, .7); PINE2 = mat('pine2', 0x1b5c3c, .85); BOW = mat('bow', 0xc8102e, .45); GLASS = mat('lampglass', 0xfff3d0, .1, emit=0xffd890, es=4)
+BARREL = mat('barrel', 0x7a4a26, .8); HOOP = mat('hoop', 0x3a3a40, .4, .7); GIFT1 = mat('gift1', 0x2a7a4a, .5); GIFT2 = mat('gift2', 0xe8344e, .5); GIFT3 = mat('gift3', 0x2a6ab0, .5)
+def tube(pts, r, m, res=10):
+    cu = bpy.data.curves.new('t', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for q, c in zip(sp.points, pts): q.co = (*G(*c), 1)
+    cu.bevel_depth = r; cu.bevel_resolution = 2; cu.use_fill_caps = True
+    o = bpy.data.objects.new('t', cu); scn.collection.objects.link(o); sel(o); bpy.ops.object.convert(target='MESH'); o = bpy.context.object; fin(o, m, True); return o
+def arc_pts(cx, cy, z, r, a0, a1, n=10, ax='x'):
+    return [(cx + math.cos(a0 + (a1 - a0) * i / n) * r, cy + math.sin(a0 + (a1 - a0) * i / n) * r, z) for i in range(n + 1)]
+def bench(bx, bz, face=-1):
+    """face=-1: seat faces the track (-z). back on the +z side"""
+    y0 = .45; out = []
+    for s in (-1, 1):
+        x = bx + s * .95
+        # cast-iron side: leg, curved back support, armrest with scroll
+        out.append(tube([(x, y0, bz + .22), (x, y0 + .42, bz + .2), (x, y0 + .46, bz - .2), (x, y0, bz - .26)], .025, IRON))
+        out.append(tube([(x, y0 + .44, bz + .2), (x, y0 + .7, bz + .27), (x, y0 + .95, bz + .32)], .022, IRON))
+        out.append(tube([(x, y0 + .64, bz + .25), (x, y0 + .66, bz - .05), (x, y0 + .6, bz - .2)], .02, IRON))
+        out.append(tube(arc_pts(0, 0, 0, .06, 0, 5.5, 10) and [(x, y0 + .6 + math.sin(a) * .05, bz - .2 - math.cos(a) * .05 + .05) for a in [i * .55 for i in range(11)]], .016, IRON))
+        out.append(sph(.03, (x, y0 + .02, bz + .22), IRON)); out.append(sph(.03, (x, y0 + .02, bz - .26), IRON))
+    for k in range(5): out.append(box(2.05, .035, .075, (bx, y0 + .45, bz + .16 - k * .085), OAK, .008))
+    for k in range(3): out.append(box(2.05, .09, .03, (bx, y0 + .62 + k * .12, bz + .25 + k * .025), OAK, .008, rot=(-.2, 0, 0)))
+    return out
+def victorian_lamp(lx, lz):
+    y0 = .45; out = []; lit = []
+    out += [cyly(.17, .12, (lx, y0 + .06, lz), IRON, 12), cyly(.12, .2, (lx, y0 + .22, lz), IRON, 12, r2=.07)]
+    out.append(cyly(.055, 2.6, (lx, y0 + 1.6, lz), IRON, 8, r2=.045))
+    for h in (.5, 1.2, 2.6): out.append(cyly(.075, .05, (lx, y0 + h, lz), BRASS, 12))
+    out.append(box(.7, .04, .04, (lx, y0 + 2.75, lz), IRON))
+    for s in (-1, 1): out.append(tube([(lx + s * .35 + s * math.cos(a) * .06, y0 + 2.7 + math.sin(a) * .06, lz) for a in [i * .6 for i in range(10)]], .012, IRON))
+    # lantern: hex glass body with iron ribs, cap and finial
+    out.append(cyly(.1, .05, (lx, y0 + 2.92, lz), IRON, 6)); lit.append(cyly(.13, .42, (lx, y0 + 3.15, lz), GLASS, 6, r2=.16))
+    for k in range(6):
+        a = k / 6 * 6.283; out.append(box(.02, .44, .02, (lx + math.cos(a) * .15, y0 + 3.15, lz + math.sin(a) * .15), IRON))
+    out.append(cyly(.2, .2, (lx, y0 + 3.46, lz), IRON, 6, r2=.04)); out.append(sph(.045, (lx, y0 + 3.6, lz), BRASS))
+    # wreath with bow on the post
+    bpy.ops.mesh.primitive_torus_add(major_radius=.16, minor_radius=.055, major_segments=18, minor_segments=8, location=G(lx, y0 + 1.75, lz + .07), rotation=(math.pi / 2, 0, 0)); w = bpy.context.object; fin(w, PINE2, True); apply(w); out.append(w)
+    for s in (-1, 1): out.append(sph(.06, (lx + s * .06, y0 + 1.6, lz + .12), BOW, (1.3, .8, .5)))
+    for k in range(6): out.append(sph(.025, (lx + math.cos(k) * .16, y0 + 1.75 + math.sin(k) * .16, lz + .12), BERRY))
+    return out, lit
+def potted_tree(x, z, h=2.0):
+    y0 = .45; out = [cyly(.38, .55, (x, y0 + .275, z), BARREL, 14, r2=.42)]
+    for yy in (.12, .45): out.append(cyly(.425, .04, (x, y0 + yy, z), HOOP, 14))
+    out.append(cyly(.36, .04, (x, y0 + .56, z), SNOW, 14))
+    for k, (r, hh) in enumerate(((.7, .8), (.55, .7), (.38, .6), (.22, .45))):
+        yb = y0 + .55 + k * h * .2
+        out.append(cyly(r, hh, (x, yb + hh / 2, z), PINE2, 12, r2=.02))
+        out.append(cyly(r * .7, hh * .25, (x, yb + hh * .62, z), SNOW, 12, r2=.02))
+    out.append(sph(.08, (x, y0 + .55 + h * .8 + .1, z), BRASS, (1, 1.2, .4)))
+    for k in range(14):
+        a = k * 2.4; t = k / 14; rr = .65 * (1 - t) + .1
+        out.append(sph(.045, (x + math.cos(a) * rr, y0 + .7 + t * h * .7, z + math.sin(a) * rr), [BERRY, BRASS, GIFT3][k % 3]))
+    return out
+def luggage_cart(x, z):
+    y0 = .45; out = [box(1.5, .08, .8, (x, y0 + .35, z), OAK, .01)]
+    for s in (-1, 1):
+        for t in (-1, 1): out.append(cylz(.14, .06, (x + s * .55, y0 + .14, z + t * .36), HOOP, 16))
+    out.append(tube([(x - .75, y0 + .35, z - .35), (x - .95, y0 + 1.1, z - .35), (x - .95, y0 + 1.1, z + .35), (x - .75, y0 + .35, z + .35)], .02, IRON))
+    out += [box(.7, .45, .4, (x - .25, y0 + .62, z - .15), LEATH, .03), box(.55, .35, .35, (x + .4, y0 + .57, z + .1), LEATH2, .03), box(.45, .28, .3, (x - .2, y0 + 1.0, z - .1), LEATH, .03)]
+    for bx_ in (-.25,): out.append(box(.04, .46, .42, (x + bx_ - .2, y0 + .62, z - .15), BRASS)); out.append(box(.04, .46, .42, (x + bx_ + .2, y0 + .62, z - .15), BRASS))
+    out.append(tube([(x - .32, y0 + .87, z - .15), (x - .3, y0 + .95, z - .15), (x - .2, y0 + .95, z - .15), (x - .18, y0 + .87, z - .15)], .012, BLACK))
+    for k, (dx, dz, w, m_) in enumerate(((.42, -.2, .28, GIFT2), (.45, .15, .22, GIFT1), (.5, -.15, .18, GIFT3))):
+        yy = y0 + .39 + (.36 if k == 1 else 0) + w / 2
+        out.append(box(w, w, w, (x + dx, yy + (0 if k != 1 else .0), z + dz), m_, .008)); out.append(box(w + .01, w + .01, .04, (x + dx, yy, z + dz), BRASS)); out.append(box(.04, w + .01, w + .01, (x + dx, yy, z + dz), BRASS))
+    return out
+def sled(x, z):
+    y0 = .45; out = []
+    for s in (-1, 1): out.append(tube([(x - .6, y0 + .03, z + s * .25), (x + .5, y0 + .03, z + s * .25), (x + .7, y0 + .12, z + s * .25), (x + .72, y0 + .28, z + s * .25), (x + .6, y0 + .32, z + s * .25)], .02, BRASS))
+    for k in range(5): out.append(box(.12, .03, .6, (x - .45 + k * .22, y0 + .2, z), mat('sledred', 0xb3263a, .5), .01))
+    for s in (-1, 1):
+        for t in (-.35, .35): out.append(box(.03, .17, .03, (x + t, y0 + .11, z + s * .25), BRASS))
+    out += [box(.3, .3, .3, (x - .2, y0 + .37, z), GIFT1, .01), box(.22, .22, .22, (x + .15, y0 + .33, z + .05), GIFT2, .01)]
+    return out
+props = []
+for bx in (-1.5, 6.5): props += bench(bx, PZ0 - 1.15)
 lamps = []
 for lx in (-4, 4, 13.5):
-    st.append(cyly(.06, 3.3, (lx, .45 + 1.65, PZ1 + .5), IRON)); st.append(box(.4, .5, .4, (lx, .45 + 3.5, PZ1 + .5), IRON))
-    lamps.append(box(.28, .38, .28, (lx, .45 + 3.48, PZ1 + .5), LAMP))
+    o_, l_ = victorian_lamp(lx, PZ1 + .5); props += o_; lamps += l_
+props += potted_tree(HX + HW / 2 + .75, hz + .6, 1.6) + potted_tree(HX - HW / 2 - .55, hz + .6, 1.6)
+props += luggage_cart(10.5, PZ0 - 1.25) + sled(15.5, PZ0 - 1.0)
+# lush garland: clustered needles in two greens, red bows at each swag, baubles and warm bulbs
 gar = []
-for i in range(60):
-    t = i / 59; x = CX0 + (CX1 - CX0) * t; y = .45 + 3.0 - .25 * abs(math.sin(t * math.pi * 6))
-    gar.append(sph(.11, (x, y, PZ1 + .62), PINE, (1.4, 1, 1)))
-    if i % 4 == 0: gar.append(sph(.05, (x, y - .08, PZ1 + .55), BERRY))
+for i in range(110):
+    t = i / 109; x = CX0 + (CX1 - CX0) * t; y = .45 + 3.0 - .28 * abs(math.sin(t * math.pi * 6))
+    gar.append(sph(.12, (x, y, PZ1 + .62 + random.uniform(-.03, .03)), PINE if i % 2 else PINE2, (1.25, .95, 1.0)))
+    if i % 5 == 2: gar.append(sph(.045, (x, y - .1, PZ1 + .5), [BERRY, BRASS, GIFT3][i % 3]))
+    if i % 4 == 0: lamps.append(sph(.035, (x, y + .06, PZ1 + .5), LAMP))
+for k in range(7):
+    x = CX0 + (CX1 - CX0) * k / 6; y = .45 + 3.0
+    gar += [sph(.11, (x - .1, y, PZ1 + .5), BOW, (1.4, .8, .5)), sph(.11, (x + .1, y, PZ1 + .5), BOW, (1.4, .8, .5)), sph(.05, (x, y, PZ1 + .48), BOW)]
+    gar += [box(.06, .28, .02, (x - .05, y - .2, PZ1 + .5), BOW, rot=(0, .3, 0)), box(.06, .28, .02, (x + .05, y - .2, PZ1 + .5), BOW, rot=(0, -.3, 0))]
+gar += props
 station = join('station', st + gar); lamps = join('station_lamps', lamps)
 
 # ================= TRAIN (built facing +x, origin on the rail top at its centre) =================

@@ -32,8 +32,8 @@ body.riding #joy,body.riding #jump,body.riding #act,body.riding #mini,body.ridin
 
 #trainui{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s}
 body.riding #trainui{opacity:1}
-#trainui svg{position:absolute;inset:0;width:100%;height:100%}
-body.riding .toast{top:13%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a2a10;border:2px solid #8a6020;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#trainui .rock{background:url(train_interior.webp) center 40%/cover no-repeat}
+body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a2a10;border:2px solid #8a6020;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #trainui .lamp{position:absolute;top:2.2%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0,#ffd27a 35%,rgba(255,190,90,.25) 60%,transparent 72%);animation:lampf 3s ease-in-out infinite}
 @keyframes lampf{50%{opacity:.82}}
 #trainui .rock{position:absolute;inset:0;animation:rock 1.1s ease-in-out infinite}
@@ -104,57 +104,7 @@ body.riding .toast{top:13%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
 <div class="joy" id="joy" aria-label="이동 조이스틱"><i id="knob"></i></div>
 <div class="btns"><button id="jump">점프</button><button id="act" class="act">들어가기</button></div>
 <div class="tip" id="tip">빈 화면을 좌우로 끌면 시점이 돌아가요</div>
-<div id="trainui" aria-hidden="true"><div class="rock"><svg>
-<defs>
- <pattern id="tw" width="46" height="40" patternUnits="userSpaceOnUse"><rect width="46" height="40" fill="#6b3a1f"/><rect x="0" width="2" height="40" fill="#4a2512"/><rect x="23" width="1" height="40" fill="#5a2f17" opacity=".7"/><path d="M6 0 Q10 20 6 40 M30 0 Q27 20 31 40" stroke="#7d4626" stroke-width="2" fill="none" opacity=".6"/></pattern>
- <linearGradient id="vel" x1="0" x2="1"><stop offset="0" stop-color="#7a0e1c"/><stop offset=".18" stop-color="#b3192e"/><stop offset=".32" stop-color="#7a0e1c"/><stop offset=".5" stop-color="#c0223a"/><stop offset=".68" stop-color="#80101f"/><stop offset=".84" stop-color="#b3192e"/><stop offset="1" stop-color="#6a0b18"/></linearGradient>
- <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#8a6020"/></linearGradient>
- <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a55"/><stop offset="1" stop-color="#174a33"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5d33"/><stop offset=".25" stop-color="#7a4424"/><stop offset="1" stop-color="#4a2512"/></linearGradient>
- <radialGradient id="shade" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
- <mask id="hole"><rect width="100%" height="100%" fill="#fff"/><rect x="8%" y="10%" width="84%" height="56%" rx="26" fill="#000"/></mask>
-</defs>
-<!-- wall -->
-<rect width="100%" height="100%" fill="url(#tw)" mask="url(#hole)"/>
-<rect width="100%" height="100%" fill="url(#shade)" mask="url(#hole)"/>
-<!-- luggage rack -->
-<rect x="4%" y="1.2%" width="92%" height="6" rx="3" fill="url(#brass)"/><rect x="4%" y="3.4%" width="92%" height="5" rx="2.5" fill="url(#brass)"/>
-<rect x="10%" y="0" width="5" height="4.2%" fill="#8a6020"/><rect x="50%" y="0" width="5" height="4.2%" fill="#8a6020"/><rect x="89%" y="0" width="5" height="4.2%" fill="#8a6020"/>
-<!-- window frame -->
-<rect x="8%" y="10%" width="84%" height="56%" rx="26" fill="url(#glass)"/>
-<rect x="8%" y="10%" width="84%" height="56%" rx="26" fill="none" stroke="#f1e2c0" stroke-width="16"/>
-<rect x="8%" y="10%" width="84%" height="56%" rx="26" fill="none" stroke="url(#brass)" stroke-width="6"/>
-<rect x="8%" y="10%" width="84%" height="56%" rx="26" fill="none" stroke="#3a1d0c" stroke-width="2" transform="translate(0,0)" opacity=".5"/>
-<!-- brass plaque -->
-<rect x="32%" y="5.4%" width="36%" height="3.4%" rx="6" fill="url(#brass)" stroke="#7a5418" stroke-width="1.5"/>
-<text x="50%" y="7.75%" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#4a2a10">❄ 눈마을 순환열차 ❄</text>
-<!-- valance (scalloped swags) -->
-<svg x="4%" y="8.2%" width="92%" height="7%" viewBox="0 0 400 40" preserveAspectRatio="none">
- <path d="M0 0H400V12 Q375 40 350 12 Q325 40 300 12 Q275 40 250 12 Q225 40 200 12 Q175 40 150 12 Q125 40 100 12 Q75 40 50 12 Q25 40 0 12Z" fill="url(#vel)"/>
- <path d="M0 12 Q25 40 50 12 Q75 40 100 12 Q125 40 150 12 Q175 40 200 12 Q225 40 250 12 Q275 40 300 12 Q325 40 350 12 Q375 40 400 12" fill="none" stroke="#e8b84a" stroke-width="3" stroke-dasharray="2 2"/>
-</svg>
-<!-- curtains -->
-<svg x="0" y="9%" width="13.5%" height="62%" viewBox="0 0 100 300" preserveAspectRatio="none">
- <path d="M0 0H100 C92 60 70 120 46 168 C62 200 70 250 66 300 H0Z" fill="url(#vel)"/>
- <path d="M30 0 C34 60 30 120 34 170 M60 0 C62 60 52 120 40 168" stroke="#5a0812" stroke-width="3" fill="none" opacity=".55"/>
- <ellipse cx="44" cy="170" rx="22" ry="8" fill="url(#brass)"/><circle cx="62" cy="182" r="7" fill="#e8b84a"/><path d="M62 186 l-4 22 h8z" fill="#c9973a"/>
-</svg>
-<svg x="86.5%" y="9%" width="13.5%" height="62%" viewBox="0 0 100 300" preserveAspectRatio="none">
- <path d="M100 0H0 C8 60 30 120 54 168 C38 200 30 250 34 300 H100Z" fill="url(#vel)"/>
- <path d="M70 0 C66 60 70 120 66 170 M40 0 C38 60 48 120 60 168" stroke="#5a0812" stroke-width="3" fill="none" opacity=".55"/>
- <ellipse cx="56" cy="170" rx="22" ry="8" fill="url(#brass)"/><circle cx="38" cy="182" r="7" fill="#e8b84a"/><path d="M38 186 l-4 22 h8z" fill="#c9973a"/>
-</svg>
-<!-- window sill + table -->
-<rect x="5%" y="66.5%" width="90%" height="2.2%" rx="4" fill="url(#brass)"/>
-<svg x="10%" y="68.4%" width="80%" height="12%" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 0H400L380 22H20Z" fill="url(#table)"/><rect x="20" y="22" width="360" height="5" fill="#3a1d0c"/><rect x="190" y="27" width="20" height="33" fill="#3a1d0c"/></svg>
-<!-- cocoa mug + ticket on the table -->
-<svg x="20%" y="62.6%" width="14%" height="8%" viewBox="0 0 70 50"><ellipse cx="32" cy="46" rx="26" ry="4" fill="#000" opacity=".3"/><path d="M14 12h36l-3 34H17z" fill="#f4efe6"/><rect x="14" y="20" width="36" height="9" fill="#c8102e"/><path d="M50 18 q14 0 12 12 q-2 10 -14 9" stroke="#f4efe6" stroke-width="5" fill="none"/><ellipse cx="32" cy="12" rx="18" ry="4" fill="#5a3320"/><circle cx="26" cy="10" r="4" fill="#fff"/><circle cx="35" cy="9" r="4" fill="#fff"/><path d="M26 4 q3 -5 0 -9 M36 3 q3 -5 0 -9" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>
-<svg x="62%" y="64.6%" width="16%" height="5%" viewBox="0 0 80 26"><g transform="rotate(-8 40 13)"><rect x="4" y="2" width="72" height="22" rx="3" fill="#f6e6b8" stroke="#a07830"/><line x1="56" y1="2" x2="56" y2="24" stroke="#a07830" stroke-dasharray="2 2"/><text x="30" y="17" text-anchor="middle" font-family="Jua, sans-serif" font-size="10" fill="#8a2010">🚂 TICKET</text><text x="66" y="17" text-anchor="middle" font-size="9" fill="#8a2010">★</text></g></svg>
-<!-- seat backs -->
-<svg x="-4%" y="76%" width="44%" height="26%" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 120V30 Q0 4 30 4 H170 Q200 4 200 30 V120Z" fill="url(#seat)"/><path d="M8 26 Q8 12 30 12 H170 Q192 12 192 26" stroke="#5aa57e" stroke-width="3" fill="none"/><g fill="#123a28"><circle cx="50" cy="50" r="4"/><circle cx="100" cy="50" r="4"/><circle cx="150" cy="50" r="4"/><circle cx="75" cy="85" r="4"/><circle cx="125" cy="85" r="4"/></g><rect x="20" y="0" width="160" height="8" rx="4" fill="url(#brass)"/></svg>
-<svg x="60%" y="76%" width="44%" height="26%" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 120V30 Q0 4 30 4 H170 Q200 4 200 30 V120Z" fill="url(#seat)"/><path d="M8 26 Q8 12 30 12 H170 Q192 12 192 26" stroke="#5aa57e" stroke-width="3" fill="none"/><g fill="#123a28"><circle cx="50" cy="50" r="4"/><circle cx="100" cy="50" r="4"/><circle cx="150" cy="50" r="4"/><circle cx="75" cy="85" r="4"/><circle cx="125" cy="85" r="4"/></g><rect x="20" y="0" width="160" height="8" rx="4" fill="url(#brass)"/></svg>
-</svg><div class="lamp" style="left:calc(4% - 8px);top:12%"></div><div class="lamp" style="right:calc(4% - 8px);top:12%"></div></div></div>
+<div id="trainui" aria-hidden="true"><div class="rock"></div></div>
 <div class="toast" id="toast"></div><div class="fade" id="fade"></div><div class="zb" id="zb"><b></b><span></span></div><canvas id="mini" width="160" height="380" aria-label="작은 지도, 누르면 큰 지도"></canvas><button id="minitog" aria-label="지도 접기"><svg class="cl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 6.5l5-2 7 2 5-2v13l-5 2-7-2-5 2z"/><path d="M8.5 4.5v13M15.5 6.5v13"/></svg></button>
 
 <style>
@@ -200,7 +150,7 @@ body.riding .toast{top:13%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122000';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122030';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -452,11 +402,20 @@ for(let i=0;i<5;i++){stall(-6.8,-152-i*6.5,-1,i);stall(6.8,-155-i*6.5,1,i+1)}
 
 
 /* ---------- village ---------- */
-function cottage(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);add(new THREE.BoxGeometry(4.4,3,5),M(0x6a4636),0,1.5,0,g);
+const COTS=[];function cottage(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);COTS.push(g);g.userData.n0=g.children.length;add(new THREE.BoxGeometry(4.4,3,5),M(0x6a4636),0,1.5,0,g);
  const sh=new THREE.Shape();sh.moveTo(-2.6,0);sh.lineTo(2.6,0);sh.lineTo(0,2.2);sh.closePath();const rg=new THREE.ExtrudeGeometry(sh,{depth:5.6,bevelEnabled:false});rg.translate(0,0,-2.8);add(rg,snowM,0,3,0,g);
  const wm=new THREE.MeshStandardMaterial({color:0xffd59a,emissive:0xffb060,emissiveIntensity:1.6});for(const s of[-1,1])add(new THREE.PlaneGeometry(.8,1),wm,s*1.2,1.6,2.52,g);add(new THREE.PlaneGeometry(.8,1.6),M(0x3a2620),0,.8,2.52,g);
  g.updateMatrixWorld(true);const v=new THREE.Vector3();for(let i=0;i<=12;i++){v.set(-2.5+i*5/12,3,2.6).applyMatrix4(g.matrixWorld);LT.add(v.x,v.y,v.z,WARM,.4)}}
 [[-9,-216,.4],[9,-217,-.4],[-15,-226,.6],[14,-228,-.5],[-8,-238,.2],[7,-240,-.2],[-20,-237,.7],[21,-236,-.6],[2,-262,0],[-16,-263,.3]].forEach(c=>cottage(...c));
+/* colourful Blender cottages replace the plain brown boxes */
+fetch('cottages.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.parse(bin.buffer,'',gl=>{
+ const lift=(m,k)=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*'+k.toFixed(2)+';')}};
+ const MAT={m:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),g:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.3,metalness:.35}),e:new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false})};
+ lift(MAT.m,.22);lift(MAT.g,.15);MAT.e.color.setScalar(1.8);
+ COTS.forEach((g,i)=>{const src=gl.scene.getObjectByName('cottage'+(i%6));if(!src)return;const c=src.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);
+  c.traverse(o=>{if(o.isMesh)o.material=MAT[o.name.split('_').pop()]||MAT.m});
+  // hide the old box house parts (the first 6 meshes added by cottage())
+  g.children.slice(0).forEach(o=>{o.visible=false});g.add(c)})})}).catch(()=>{});
 for(let i=0;i<26;i++){const tx=(R()<.5?-1:1)*(4+R()*24),tz=-212-R()*44,ts=1.4+R()*1.4;if(tz<-240.5&&tz>-257)continue;smallTree(tx,tz,ts,[0xbfe0ff,0xffffff,0x9fd0ff]);}
 for(const s of[-1,1]){add(new THREE.BoxGeometry(.4,4.2,.4),M(0x5a3520),s*2.8,2.1,-211)}
 {const[c,g]=cnv(512,128);g.fillStyle='#3a2620';g.beginPath();g.roundRect(8,8,496,112,30);g.fill();g.strokeStyle='#d9a441';g.lineWidth=6;g.stroke();g.font='60px Jua, sans-serif';g.fillStyle='#ffdf9a';g.textAlign='center';g.textBaseline='middle';g.fillText('Snowy Village',256,66);
@@ -887,7 +846,7 @@ fetch('tunnel.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(ato
 
 /* ---------- Snowy Village station + red train ---------- */
 let TRAIN=null;const STEAM=[];
-fetch('station.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));new GLTFLoader().parse(bin.buffer,'',gl=>{const sc=gl.scene;
+fetch('station.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));const SL_=new GLTFLoader();SL_.setMeshoptDecoder(MeshoptDecoder);SL_.parse(bin.buffer,'',gl=>{const sc=gl.scene;
  sc.traverse(o=>{if(o.isMesh&&o.material){const mm=o.material;if(mm.metalness>.3){mm.metalness=.35;mm.roughness=Math.max(mm.roughness,.3)}if(/window|lamp|clockface/.test(mm.name)){mm.emissiveIntensity=/lamp/.test(mm.name)?3:1.6;mm.toneMapped=true}o.castShadow=false}});
  const get=n=>sc.getObjectByName(n);['track','station','station_lamps'].forEach(n=>{const o=get(n);if(o)scene.add(o)});
  const lo=get('loco'),te=get('tender'),ca=get('car');if(!lo||!te||!ca)return;
