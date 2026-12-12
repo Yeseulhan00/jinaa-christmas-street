@@ -141,7 +141,7 @@ body.riding::after{content:'';position:fixed;inset:0;pointer-events:none;z-index
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612121905';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612121940';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -575,7 +575,7 @@ function update(dt){
  circleBlock(TREE.x,TREE.z,5.6);circleBlock(CAR.position.x,CAR.position.z,4.2);circleBlock(SNOWMAN.position.x,SNOWMAN.position.z,1.1);circleBlock(4.6,-48,.6);
  if(jumpReq&&P.y===0)P.vy=6.2;jumpReq=false;if(P.y>0||P.vy>0){P.vy-=16*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0}}
  st.warm=100;if(st.warm<=0&&!coldWarned){coldWarned=true;toast('추워요… 코코아 코너에서 몸을 녹여요')}if(st.warm>20)coldWarned=false;
- const cy=P.y+GH+1;for(const s of STARS){if(!s.m.visible)continue;const dx=s.m.position.x-P.pos.x,dz=s.m.position.z-P.pos.z;if(dx*dx+dz*dz<.7&&Math.abs(s.m.position.y-cy)<.65){s.m.visible=false;st.got.push(s.id);st.stars++;save();hud();ding();if(st.got.length%10===0)festival(st.got.length)}}
+ const cy=P.y+GH+1;if(!RIDE)for(const s of STARS){if(!s.m.visible)continue;const dx=s.m.position.x-P.pos.x,dz=s.m.position.z-P.pos.z;if(dx*dx+dz*dz<.7&&Math.abs(s.m.position.y-cy)<.65){s.m.visible=false;st.got.push(s.id);st.stars++;save();hud();ding();if(st.got.length%10===0)festival(st.got.length)}}
  if(P.moving&&P.y===0){if(!lastFp||Math.hypot(P.pos.x-lastFp.x,P.pos.z-lastFp.z)>.55){lastFp=P.pos.clone();fpSide=-fpSide;const mx=new THREE.Matrix4().makeRotationX(-Math.PI/2);mx.setPosition(P.pos.x+Math.cos(P.head)*.09*fpSide,.02+GH,P.pos.z-Math.sin(P.head)*.09*fpSide);fpM.setMatrixAt(fpI,mx);fpI=(fpI+1)%FPN;fpM.count=Math.min(FPN,fpM.count+1);fpM.instanceMatrix.needsUpdate=true}}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -849,9 +849,17 @@ function whistle(){const a=ac();if(!a||a.state!=='running')return;const t0=a.cur
 /* train ride: board at the platform, watch the village go by from the window, loop round and get off */
 function rideFade(fn){$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},420)}
 function startRide(){if(RIDE||!TRAIN)return;rideFade(()=>{RIDE={ph:'go',t:0};J.g.visible=false;document.body.classList.add('riding');TRAIN.st='out';TRAIN.wait=0;if(P.pos.z<-200)whistle();toast('기차가 출발해요! 칙칙폭폭 🚂')})}
-function rideCam(dt){const T_=TRAIN,R_=RIDE;R_.t+=dt;const cx=T_.x-11,sway=Math.sin(R_.t*9)*.012*Math.min(1,T_.v/6);
+const RIDEPATH=new THREE.CatmullRomCurve3([[0,6],[0,-40],[0,-98],[6.5,-108],[8.6,-118],[8.8,-127],[8.2,-137],[3,-146],[0,-152],[0,-180],[0,-200],[0,-236]].map(([x,z])=>new THREE.Vector3(x,0,z)));const RIDELEN=RIDEPATH.getLength();
+const _rp=new THREE.Vector3(),_rt=new THREE.Vector3();
+function rideCam(dt){const T_=TRAIN,R_=RIDE;R_.t+=dt;
+ if(R_.ph==='tour'){R_.d=Math.min(RIDELEN,(R_.d||0)+dt*Math.min(12,2+R_.t*4));const u=R_.d/RIDELEN;RIDEPATH.getPointAt(u,_rp);RIDEPATH.getTangentAt(u,_rt);
+  P.pos.x=_rp.x;P.pos.z=_rp.z;const sway=Math.sin(R_.t*8)*.015,yawL=Math.sin(R_.t*.3)*.22;
+  const sx=-_rt.z,sz=_rt.x;cam.position.set(_rp.x,2.45+sway,_rp.z);cam.lookAt(_rp.x+_rt.x*8+sx*yawL*6,1.9,_rp.z+_rt.z*8+sz*yawL*6);
+  const k=zoneNow();if(k!==R_.zk){R_.zk=k;toast('🚂 '+ZONES[k].n)}
+  if(u>=1&&!R_.fd){R_.fd=1;rideFade(()=>{P.pos.set(STOPX-11,0,-245.6);T_.x=-62;T_.st='in';T_.whistled=true;T_.v=9;R_.ph='back';toast('눈마을역에 곧 도착해요')})}return}
+ const cx=T_.x-11,sway=Math.sin(R_.t*9)*.012*Math.min(1,T_.v/6);
  cam.position.set(cx+1.2,2.35+sway,-249.5+.7);cam.lookAt(cx+5.5,2.0+sway*.5,-238);
- if(R_.ph==='go'&&T_.x>70){R_.ph='loop';rideFade(()=>{T_.x=-75;T_.st='in';T_.whistled=true;T_.v=12;R_.ph='back';toast('마을을 한 바퀴 돌아 역으로 돌아가요')})}
+ if(R_.ph==='go'&&T_.x>38){R_.ph='loop';rideFade(()=>{T_.st='gone';T_.wait=999;R_.ph='tour';R_.t=0;R_.d=0;R_.zk=-1})}
  else if(R_.ph==='back'&&T_.st==='stop'){R_.ph='off';rideFade(()=>{P.pos.set(T_.x-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;T_.wait=Math.min(T_.wait,4);ding(true);toast('기차 여행 끝! 눈마을역에 도착했어요 ❄️')})}}
 function trainUpd(dt){const T_=TRAIN,near=P.pos.z<-200;
  if(T_.st==='in'){const d=STOPX-T_.x;T_.v=Math.max(1.2,Math.min(RIDE?9:14,Math.sqrt(Math.max(0,d)*2*1.1)));T_.x+=T_.v*dt;
