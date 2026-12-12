@@ -32,6 +32,7 @@ body.riding #joy,body.riding #jump,body.riding #act,body.riding #mini,body.ridin
 
 #trainui{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s}
 body.riding #trainui{opacity:1}
+#rideX{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);left:12px;z-index:7;width:46px;height:46px;border-radius:50%;border:2px solid #f2cf7a;background:linear-gradient(180deg,#e8344e,#b81f37);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45);cursor:pointer;padding:0}#rideX svg{width:22px;height:22px}body.riding #rideX{display:grid}
 #trainui .rock{background:url(train_interior.webp) center 40%/cover no-repeat}
 body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a2a10;border:2px solid #8a6020;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #trainui .lamp{position:absolute;top:2.2%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0,#ffd27a 35%,rgba(255,190,90,.25) 60%,transparent 72%);animation:lampf 3s ease-in-out infinite}
@@ -105,7 +106,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
 <div class="joy" id="joy" aria-label="이동 조이스틱"><i id="knob"></i></div>
 <div class="btns"><button id="jump">점프</button><button id="act" class="act">들어가기</button></div>
 <div class="tip" id="tip">빈 화면을 좌우로 끌면 시점이 돌아가요</div>
-<div id="trainui" aria-hidden="true"><div class="rock"></div></div>
+<div id="trainui" aria-hidden="true"><div class="rock"></div></div><button id="rideX" aria-label="기차에서 내리기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
 <div class="toast" id="toast"></div><div class="fade" id="fade"></div><div class="zb" id="zb"><b></b><span></span></div><canvas id="mini" width="160" height="380" aria-label="작은 지도, 누르면 큰 지도"></canvas><button id="minitog" aria-label="지도 접기"><svg class="cl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg class="op" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 6.5l5-2 7 2 5-2v13l-5 2-7-2-5 2z"/><path d="M8.5 4.5v13M15.5 6.5v13"/></svg></button>
 
 <style>
@@ -151,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122045';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122100';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -866,6 +867,7 @@ function whistle(){const a=ac();if(!a||a.state!=='running')return;const t0=a.cur
  o1.type='triangle';o2.type='triangle';o1.frequency.value=523;o2.frequency.value=659;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.09,t0+.08);g.gain.setValueAtTime(.09,t0+.5);g.gain.linearRampToValueAtTime(0,t0+.65);
  g.gain.linearRampToValueAtTime(.09,t0+.75);g.gain.setValueAtTime(.09,t0+1.5);g.gain.linearRampToValueAtTime(0,t0+1.8);o1.connect(g);o2.connect(g);g.connect(a.destination);o1.start(t0);o2.start(t0);o1.stop(t0+1.9);o2.stop(t0+1.9)}
 /* train ride: board at the platform, watch the village go by from the window, loop round and get off */
+function endRide(){if(!RIDE||RIDE.ph==='off')return;const T_=TRAIN;RIDE.ph='off';rideFade(()=>{T_.x=STOPX;T_.v=0;T_.st='stop';T_.wait=4;T_.whistled=true;P.pos.set(STOPX-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;toast('기차에서 내렸어요 ❄️')})}
 function rideFade(fn){$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},420)}
 function startRide(){if(RIDE||!TRAIN)return;rideFade(()=>{RIDE={ph:'go',t:0};J.g.visible=false;document.body.classList.add('riding');TRAIN.st='out';TRAIN.wait=0;if(P.pos.z<-200)whistle();toast('기차가 출발해요! 칙칙폭폭 🚂')})}
 const RIDEPATH=new THREE.CatmullRomCurve3([[0,6],[0,-40],[0,-98],[6.5,-108],[8.6,-118],[8.8,-127],[8.2,-137],[3,-146],[0,-152],[0,-180],[0,-200],[0,-236]].map(([x,z])=>new THREE.Vector3(x,0,z)));const RIDELEN=RIDEPATH.getLength();
@@ -997,7 +999,7 @@ cv.addEventListener('pointerdown',e=>{did=e.pointerId;dlx=e.clientX;dly=e.client
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==did)return;camYaw-=(e.clientX-dlx)*.006;camH=clamp(camH+(e.clientY-dly)*.01,1.4,5.5);dlx=e.clientX;dly=e.clientY});
 const dEnd=e=>{if(e.pointerId===did)did=null};cv.addEventListener('pointerup',dEnd);cv.addEventListener('pointercancel',dEnd);
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();jumpReq=true});
-$('act').addEventListener('pointerdown',e=>{e.preventDefault();interact()});document.querySelector('.mclose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(MOD.classList.contains('show')&&$('startBtn')===null)closeM()});
+$('act').addEventListener('pointerdown',e=>{e.preventDefault();interact()});$('rideX').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();endRide()});document.querySelector('.mclose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(MOD.classList.contains('show')&&$('startBtn')===null)closeM()});
 const KM={ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();ACT.wish('custom')}return}
  if(MOD.classList.contains('show')){if(e.key==='Escape'&&$('startBtn')===null)closeM();return}
