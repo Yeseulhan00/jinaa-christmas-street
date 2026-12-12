@@ -152,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122130';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122115';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -790,7 +790,7 @@ const ACT={
    return `<div class="shopit"><span class="ic">${it.ic}</span><span class="nm"><b>${it.n}${n>1?` ×${n}`:''}</b><small>${it.d}${worn?' · 지금 쓰고 있어요':''}</small></span>${act}</div>`}).join('');
   text(`<h2>🎁 내 선물상자</h2><p>크리스마스 마켓에서 산 물건들이에요. 남은 별: <b>${st.stars}개</b>${st.ate?` · 먹고 마신 간식 ${st.ate}개`:''}</p>${have.length?`<div class="shop">${rows}</div>`:'<p class="hint">아직 산 물건이 없어요. 크리스마스 마켓 노점에서 별로 물건을 사 보세요!</p>'}${back('닫기')}`)},
  mk(v){if(+v)st.warm=Math.min(100,st.warm+40);text(`<h2>${+v?'따끈한 한 잔':'반짝반짝'}</h2><p>${+v?'핫초코 덕분에 몸이 다시 따뜻해졌어요.':'금빛 별 오너먼트가 등불 아래에서 천천히 돌아가요.'}</p>${stamp('market')}${back()}`)},
- photo(v){const url=snapshot(v);setVid(null,url);text(`<h2>찰칵!</h2><p class="hint">사진을 길게 누르면 기기에 따라 저장할 수 있어요.</p>${stamp('tunnel')}${back()}`)},
+ photo(v){const url={open:'photo_open.jpg',wave:'photo_wave.jpg',v:'photo_v.jpg'}[v]||snapshot(v);setVid(null,url);text(`<h2>찰칵!</h2><p class="hint">사진을 길게 누르면 기기에 따라 저장할 수 있어요.</p>${stamp('tunnel')}${back()}`)},
  look2(){setVid('aerial');text(`<h2>불 켜진 마을</h2><p>작은 지붕마다 불이 켜져 있어요. 오늘 밤은 어디든 따뜻해 보여요.</p>${stamp('village')}${back()}`)},
  sharego(){shareGame()},
  resetAsk(){text(`<h2>미션을 처음부터 할까요?</h2><p>모은 스탬프와 미션 기록이 모두 지워지고, 거리의 별도 다시 나타나요.</p><p class="hint">가지고 있는 별 개수와 선물상자 속 물건은 그대로 남아요.</p><button class="opt main" data-a="resetMis">네, 처음부터 할게요</button><button class="opt" data-a="close">아니요</button>`)},
