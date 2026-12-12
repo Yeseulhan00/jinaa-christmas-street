@@ -141,7 +141,7 @@ body.riding::after{content:'';position:fixed;inset:0;pointer-events:none;z-index
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612121940';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612121950';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -732,7 +732,7 @@ const SCN={
  candy:()=>{const b=[];if(!st.gift)b.push(st.stars>=8?btn('buy',0,'별 8개로 캔디케인 사기'):'');b.push(btn('look',0,'사탕 구경하기'));show('candy',`<h2>캔디케인 가게</h2><p>빨강 하양 줄무늬 사탕이 유리병마다 가득해요.${st.gift?'':st.stars>=8?' 별 8개면 훈이에게 줄 캔디케인을 살 수 있어요.':` 별 8개를 모으면 훈이에게 줄 캔디케인을 살 수 있어요. 지금 ${st.stars}개.`}</p><div class="opts">${b.join('')}</div>`)},
  tree:()=>show('treesnow',`<h2>광장 트리</h2><p>눈송이가 반짝이는 커다란 트리. 소원 카드를 하나 걸 수 있어요.${st.wishes.length?` 지금 ${st.wishes.length}개가 걸려 있어요.`:''}</p><div class="opts">${['훈이와 첫눈 같이 보기','새 노래가 많은 사람에게 닿기','모두가 따뜻한 겨울 보내기'].map(w=>btn('wish',w)).join('')}</div><label class="lab" for="wtxt">직접 쓰기</label><div class="row"><input id="wtxt" maxlength="30" placeholder="나만의 소원" autocomplete="off"><button class="opt main" data-a="wish" data-v="custom">걸기</button></div>`),
  snowman:()=>show('plaza',`<h2>눈사람 친구들</h2><p>아이들이 광장에서 눈사람을 만들고 있어요. 지나도 도와줄까요?</p><div class="opts">${btn('snow',0,'빨간 목도리 둘러 주기')}${btn('snow',1,'눈덩이 하나 더 굴리기')}</div>`),
- market:()=>show('market',`<h2>크리스마스 마켓</h2><p>나무 노점마다 별 장식과 오너먼트가 반짝여요.</p><div class="opts">${btn('shop',0,'⭐ 별 가게 열기')}${btn('mk',0,'별 오너먼트 구경하기')}${btn('mk',1,'따뜻한 핫초코 한 잔')}</div>`),
+ market:()=>show('market',`<h2>크리스마스 마켓</h2><p>나무 노점마다 별 장식과 오너먼트가 반짝여요.</p><div class="opts">${btn('shop',0,'⭐ 별 가게 둘러보기')}${btn('mk',0,'별 오너먼트 구경하기')}${btn('mk',1,'따뜻한 핫초코 한 잔')}</div>`),
  tunnel:()=>show('tunnel',`<h2>캔디케인 터널</h2><p>줄무늬 아치에 불빛이 가득! 여기서 사진 한 장 찍을까요?</p><div class="opts">${btn('photo','open','두 팔 벌리기')}${btn('photo','wave','손 흔들기')}${btn('photo','v','브이')}</div>`),
  village:()=>show('village',`<h2>눈 덮인 마을</h2><p>거리 끝에서 눈 덮인 마을로 길이 이어져요.</p><div class="opts">${btn('look2',0,'마을 내려다보기')}</div>`)};
 const ACT={
