@@ -152,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122115';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122155';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -859,8 +859,8 @@ fetch('station.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(at
  sc.traverse(o=>{if(o.isMesh&&o.material){const mm=o.material;if(mm.metalness>.3){mm.metalness=.35;mm.roughness=Math.max(mm.roughness,.3)}if(/window|lamp|clockface/.test(mm.name)){mm.emissiveIntensity=/lamp/.test(mm.name)?3:1.6;mm.toneMapped=true}o.castShadow=false}});
  const get=n=>sc.getObjectByName(n);['track','station','station_lamps'].forEach(n=>{const o=get(n);if(o)scene.add(o)});
  const lo=get('loco'),te=get('tender'),ca=get('car');if(!lo||!te||!ca)return;
- const g=new THREE.Group();const parts=[[lo,0],[te,-4.9],[ca,-11],[ca.clone(),-18.4],[ca.clone(),-25.8]];
- for(const[o,x]of parts){o.position.set(x,0,0);o.rotation.set(0,0,0);g.add(o)}
+ const g=new THREE.Group();const parts=[[lo,0,0],[te,-4.9,-6],[ca,-11,-12],[ca.clone(),-18.4,-12],[ca.clone(),-25.8,-12]];
+ for(const[o,x,ox]of parts){o.position.x+=x-ox;g.add(o)}
  g.position.set(-120,0,-249.5);scene.add(g);
  const hl={intensity:0};
  const sl=lab('🚂 눈마을 기차역');sl.position.set(-10.5,7.8,-245.4);scene.add(sl);
