@@ -138,7 +138,7 @@ button{font:inherit;cursor:pointer}
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612121730';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612121800';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -149,6 +149,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import * as SkelU from 'three/addons/utils/SkeletonUtils.js';
 
 const $=id=>document.getElementById(id);
 const cv=$('cv');
@@ -459,7 +460,7 @@ for(let i=0;i<10;i++){const p=person({coat:COATS[i%8],leg:0x3b3550,shoe:0x2c2633
 /* shoppers standing at the booths and people strolling the market */
 {const rnd=Math.random,MC=[0x7c5cbf,0xd8687e,0x4f7fb5,0xd9944a,0x5fa688,0xb76ba8,0x2a7a52,0xe8e0d0];
  [0,3,5,8].forEach((bi,k)=>{const B=BOOTHS[bi],p=person({coat:MC[k*2%8],leg:0x3b3550,shoe:0x2c2633,hair:'short',hairC:k%2?0x2a1f1a:0x5a3a28,hat:k%2?0xffffff:0,scarf:[0xd1263f,0xffffff,0x2a7a52][k%3],long:k%2,scale:.95+rnd()*.1});
-  const sx=B.x>0?-1:1;p.g.position.set(B.x+sx*-.35+(k%2?.4:-.4)*0,0,B.z+(k%2?.5:-.5));p.g.rotation.y=B.x<0?-Math.PI/2:Math.PI/2;scene.add(p.g);MKS.push(p)});
+  const sx=B.x>0?-1:1;p.g.position.set(B.x+sx*-.35+(k%2?.4:-.4)*0,0,B.z+(k%2?.5:-.5));p.g.rotation.y=B.x<0?-Math.PI/2:Math.PI/2;scene.add(p.g);p.role='browse';MKS.push(p)});
  for(let i=0;i<9;i++){const p=person({coat:MC[i%8],leg:0x3b3550,shoe:0x2c2633,hair:'short',hairC:rnd()<.5?0x2a1f1a:0x5a3a28,hat:rnd()<.6?[0xff6f91,0xffffff,0xffd166,0x7ee0c3][i%4]:0,scarf:rnd()<.6?[0xd1263f,0xffffff,0x2a7a52][i%3]:0,long:rnd()<.5,scale:.93+rnd()*.14});
   const z=-150-rnd()*31;p.g.position.set((rnd()-.5)*6.4,0,z);scene.add(p.g);NPC.push({...p,a:-149,b:-182,d:rnd()<.5?1:-1,s:.75+rnd()*.45,ph:rnd()*6})}}
 
@@ -566,7 +567,8 @@ function frame(now){const fmin=paused?120:33;if(now-lastF<fmin-2){requestAnimati
  if(!paused)update(dt);
  {const gh=groundH(P.pos.x,P.pos.z);GH+=(gh-GH)*Math.min(1,dt*14);}J.g.position.set(P.pos.x,P.y+GH,P.pos.z);J.g.rotation.y=P.head;if(JUNH)JUNH.m.update(dt);if(CARN){CARN.r.rotation.y+=dt*.42;CARN.h.forEach((h,i)=>h.position.y=CARN.y0[i]+Math.sin(T*2.2+i*1.7)*.2)}if(J.glb){const G=J.glb,w=P.moving&&P.y===0&&!paused?1:0;G.wW+=(w-G.wW)*Math.min(1,dt*8);G.a.Walk.setEffectiveWeight(G.wW);G.a.Idle.setEffectiveWeight(1-G.wW);G.a.Walk.timeScale=G.hf?1.25:1.75;G.m.update(dt)}else{animate(J,P.ph,P.moving&&P.y===0,dt);J.g.position.y+=P.moving?Math.abs(Math.sin(P.ph))*.03:0}
  if(st.warm<15)J.g.position.x+=Math.sin(T*45)*.006;
- for(const n of NPC){n.g.position.z+=n.d*n.s*dt;n.ph+=dt*7*n.s;if(n.g.position.z>n.a||n.g.position.z<n.b)n.d*=-1;n.g.rotation.y=n.d>0?0:Math.PI;animate(n,n.ph,true,dt)}
+ for(const n of NPC){n.g.position.z+=n.d*n.s*dt;n.ph+=dt*7*n.s;if(n.g.position.z>n.a||n.g.position.z<n.b)n.d*=-1;n.ry=(n.ry??(n.d>0?0:Math.PI));n.ry+=((n.d>0?0:Math.PI)-n.ry)*Math.min(1,dt*5);n.g.rotation.y=n.ry;if(n.glb){if(Math.abs(n.g.position.z-P.pos.z)<45)n.glb.m.update(dt)}else animate(n,n.ph,true,dt)}
+ for(const n of MKS)if(n.glb&&Math.abs(n.g.position.z-P.pos.z)<45)n.glb.m.update(dt);
  if(TRAIN)trainUpd(dt);wearFollow();carRot.rotation.y+=dt*.5;horses.forEach((h,i)=>h.position.y=1.3+Math.sin(T*2+i*1.6)*.25);topStar.rotation.y+=dt*.6;
  for(const s of STARS)if(s.m.visible){if(s.sp){const d=cam.position.distanceTo(s.m.position);s.sp.material.opacity=Math.min(1,Math.max(0,(d-1.8)/5))*.75}s.m.rotation.y+=dt*2;s.m.position.y=(s.high?2.1:1)+Math.sin(T*2.5+s.id)*.08}
  for(const s of SP){s.ring.material.opacity=.35+.25*Math.sin(T*3);s.label.visible=Math.hypot(s.x-P.pos.x,s.z-P.pos.z)<34}for(const B of BOOTHS)if(B.label)B.label.visible=Math.abs(B.z-P.pos.z)<14&&P.pos.z<-140;
@@ -832,6 +834,24 @@ function trainUpd(dt){const T_=TRAIN,near=P.pos.z<-200;
  T_.g.position.x=T_.x;T_.g.visible=T_.st!=='gone'&&P.pos.z<-150;T_.hl.intensity=T_.g.visible?9:0;
  T_.puff-=dt*(T_.st==='stop'?.5:1+T_.v*.12);if(T_.puff<0&&T_.g.visible){T_.puff=.22;const s=STEAM.find(q=>q.l<=0);if(s){s.l=2.6;s.m.visible=true;s.m.position.set(T_.x+2.45,3.6,-249.5);s.m.scale.setScalar(.8);s.vx=-T_.v*.35}}
  for(const s of STEAM)if(s.l>0){s.l-=dt;s.m.position.y+=dt*1.4;s.m.position.x+=(s.vx||0)*dt;s.m.scale.multiplyScalar(1+dt*.7);s.m.material.opacity=Math.max(0,s.l/2.6)*.7;if(s.l<=0)s.m.visible=false}}
+/* passers-by: rigged Blender people (6 outfits, palette-coloured, one draw call each) replace the block figures */
+{const PAL={skin:[0xf1cdb8,0xe9bfa5,0xdcae92,0xc99577,0xf5d6c6],hair:[0x1c1412,0x2a1d18,0x4a2f22,0x6b4430,0x3a2a24],
+ coat:[0x7c5cbf,0xc94f66,0x3f6aa8,0xd08a3e,0x4f9a7c,0xa85d98,0x2f3a4f,0xe5dccb,0x8a3a3a,0x6f7f5c,0xd9c2a0,0x24424a],
+ pants:[0x2c2f45,0x3b3550,0x1f1f24,0x4a5a78,0x5b4a3e],jeans:[0x3d5a86,0x2e4466,0x5577a0],shoe:[0x2c2633,0x5a3a26,0x1a1a1e,0x7a5236,0xe9e4dc],
+ scarf:[0xd1263f,0xf3ece0,0x2a7a52,0xe0a93a,0x8f2d4d,0x355d9a],hat:[0xffffff,0xd1263f,0xe9dcc6,0x8a8f99,0x2a7a52,0xf2b8c6],bag:[0xb07a4a,0xc8303e,0x2a2a30,0x9a6a3c,0xe8dcc0]};
+ const VI={w_long:{f:1,c:0},m_puffer:{f:0,c:0},w_puffer:{f:1,c:1},m_over:{f:0,c:1},w_parka:{f:1,c:1,j:1},m_short:{f:0,c:1}};VI.m_puffer.j=1;
+ const pick=a=>a[Math.random()*a.length|0],dk=(h,k)=>{const c=new THREE.Color(h);c.multiplyScalar(k);return c};
+ function palTex(v){const d=new Uint8Array(64),coat=pick(PAL.coat),hair=pick(PAL.hair),set=(i,c)=>{const h=new THREE.Color(c).getHex();d[i*4]=h>>16&255;d[i*4+1]=h>>8&255;d[i*4+2]=h&255;d[i*4+3]=255};
+  const sk=pick(PAL.skin);[sk,hair,coat,dk(coat,.62),VI[v].j?pick(PAL.jeans):pick(PAL.pants),pick(PAL.shoe),pick(PAL.scarf),pick(PAL.hat),0x150d0b,pick(PAL.bag),new THREE.Color(sk).lerp(new THREE.Color(0xc0566a),.55),0xfaf7f2,0xe8e2da,0xefe6d8,dk(hair,.9),new THREE.Color(sk).lerp(new THREE.Color(0xf08c8c),.35)].forEach((c,i)=>set(i,c));
+  const t=new THREE.DataTexture(d,16,1);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;return t}
+ fetch('people.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));new GLTFLoader().parse(bin.buffer,'',gl=>{
+  const src=gl.scene,clips={};gl.animations.forEach(c=>clips[c.name]=c);const names=Object.keys(VI);let k=0;
+  function make(n,role){const v=names[k++%names.length],root=SkelU.clone(src);let mesh=null;
+   root.traverse(o=>{if(o.isMesh){o.visible=o.name===v;if(o.visible)mesh=o}});
+   if(!mesh)return;mesh.frustumCulled=false;mesh.material=mesh.material.clone();mesh.material.map=palTex(v);mesh.material.roughness=.85;mesh.material.metalness=0;
+   const m=new THREE.AnimationMixer(root),cl=role==='browse'?clips.Browse:(VI[v].c?clips.WalkCarry:clips.Walk),a=m.clipAction(cl);a.play();a.time=Math.random()*cl.duration;
+   n.g.clear();root.scale.setScalar((VI[v].f?.97:1.06)+Math.random()*.05);n.g.scale.setScalar(1);n.g.add(root);n.glb={m,a,cl};if(role!=='browse')a.timeScale=n.s/1.2}
+  NPC.forEach(n=>make(n,'walk'));MKS.forEach(n=>{n.s=1;make(n,'browse')})})}).catch(()=>{});}
 fetch('smalltree.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));new GLTFLoader().parse(bin.buffer,'',gl=>{const sc=gl.scene;sc.updateMatrixWorld(true);const DLT=Lights();
  for(const [rn,isV] of [['treeA',false],['treeB',true]]){const root=sc.getObjectByName(rn);if(!root)continue;const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),grp={};
   root.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m.metalness>.25){m.metalness=.3;m.roughness=Math.max(m.roughness,.3)}if(m.name==='needle')m.side=THREE.DoubleSide;if(/bulb/.test(m.name))m.emissiveIntensity=2.2;const k=o.geometry.uuid+'|'+m.uuid;(grp[k]=grp[k]||{g:o.geometry,m,x:[],bulb:/bulb/.test(m.name)}).x.push(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld))});
