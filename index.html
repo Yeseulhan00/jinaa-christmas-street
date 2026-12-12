@@ -152,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122105';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122130';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -372,6 +372,13 @@ const nose=add(new THREE.ConeGeometry(.07,.35,8),M(0xff8a30),0,2.85,.55,SNOWMAN)
 for(const s of[-1,1])add(new THREE.SphereGeometry(.05,8,6),M(0x111111),s*.14,2.98,.38,SNOWMAN);
 const smScarf=add(new THREE.TorusGeometry(.42,.08,8,18),redM,0,2.45,0,SNOWMAN);smScarf.rotation.x=Math.PI/2;smScarf.visible=false;
 SNOWMAN.rotation.y=-.6;
+/* detailed Blender snowman + little snowman friend */
+let SMGLB=null;const SMSC=[];function setScarf(v){smScarf.visible=v&&!SMGLB;SMSC.forEach(o=>o.visible=v)}
+fetch('snowman.glb.txt').then(r=>r.text()).then(t=>{const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.parse(bin.buffer,'',gl=>{
+ const sc=gl.scene;SNOWMAN.children.forEach(o=>o.visible=false);
+ sc.traverse(o=>{if(o.isMesh){const m=o.material;if(/snow/.test(m.name)){m.roughness=.8;m.normalScale&&m.normalScale.set(1.1,1.1);m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*vec3(.26,.27,.3);')}}
+  if(/^snowman_scarf/.test(o.name)){SMSC.push(o)}}});
+ SNOWMAN.add(sc);SMGLB=sc;setScarf(!!st.stamps.snowman)})}).catch(()=>{});
 
 const SHOP=[
  {id:'hat',ic:'🎅',n:'산타 모자',d:'지나가 쓰고 다녀요',p:5,wear:1},
@@ -540,7 +547,7 @@ const fresh=()=>({stamps:{},stars:0,got:[],wishes:[],gift:0,given:0,warm:100,don
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)Object.assign(st,s)}catch(e){}if(!st.inv)st.inv={};if(st.wear===undefined)st.wear='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 for(const s of STARS)if(st.got.includes(s.id))s.m.visible=false;
-st.wishes.forEach((w,i)=>placeWish(i));cane.visible=!!st.given;smScarf.visible=!!st.stamps.snowman;
+st.wishes.forEach((w,i)=>placeWish(i));cane.visible=!!st.given;setScarf(!!st.stamps.snowman);
 const P={pos:new THREE.Vector3(0,0,4),y:0,vy:0,head:Math.PI,ph:0,moving:false};
 let RIDE=null,camYaw=0,camH=2.6,jumpReq=false,finaleNext=false,singT=0,coldWarned=false;
 const IN={x:0,y:0},KB={u:0,d:0,l:0,r:0};
@@ -592,7 +599,7 @@ function update(dt){
   if(Math.abs(nx)>lim(nz)){if(Math.abs(nx)<=lim(P.pos.z))nz=P.pos.z;else nx=Math.sign(nx)*lim(nz)}
   {const inH=(x,z)=>x>-14.9&&x<-6.1&&z<-243.2&&z>-247.9;if(inH(nx,nz)){if(!inH(nx,P.pos.z))nz=P.pos.z;else if(!inH(P.pos.x,nz))nx=P.pos.x;else{nx=P.pos.x;nz=P.pos.z}}}
   P.pos.x=nx;P.pos.z=nz;const th=Math.atan2(vx,vz);let d=th-P.head;d=Math.atan2(Math.sin(d),Math.cos(d));P.head+=d*Math.min(1,dt*12);P.ph+=dt*9*Math.min(1,m)}
- circleBlock(TREE.x,TREE.z,5.6);circleBlock(CAR.position.x,CAR.position.z,4.2);circleBlock(SNOWMAN.position.x,SNOWMAN.position.z,1.1);circleBlock(4.6,-48,.6);
+ circleBlock(TREE.x,TREE.z,5.6);circleBlock(CAR.position.x,CAR.position.z,4.2);circleBlock(SNOWMAN.position.x,SNOWMAN.position.z,1.45);circleBlock(SNOWMAN.position.x+1.35*Math.cos(.6)-.4*Math.sin(.6),SNOWMAN.position.z+1.35*Math.sin(.6)+.4*Math.cos(.6),.75);circleBlock(4.6,-48,.6);
  if(jumpReq&&P.y===0)P.vy=6.2;jumpReq=false;if(P.y>0||P.vy>0){P.vy-=16*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0}}
  st.warm=100;if(st.warm<=0&&!coldWarned){coldWarned=true;toast('추워요… 코코아 코너에서 몸을 녹여요')}if(st.warm>20)coldWarned=false;
  const cy=P.y+GH+1;if(!RIDE)for(const s of STARS){if(!s.m.visible)continue;const dx=s.m.position.x-P.pos.x,dz=s.m.position.z-P.pos.z;if(dx*dx+dz*dz<.7&&Math.abs(s.m.position.y-cy)<.65){s.m.visible=false;st.got.push(s.id);st.stars++;save();hud();ding();if(st.got.length%10===0)festival(st.got.length)}}
@@ -766,7 +773,7 @@ const ACT={
  wish(v){if(v==='custom'){const el=$('wtxt');v=(el&&el.value||'').trim().slice(0,30);if(!v){toast('소원을 적어 주세요');return}}
   st.wishes.push(v);if(st.wishes.length>14)st.wishes.shift();placeWish(st.wishes.length-1);setVid('treejoy');
   text(`<h2>소원이 걸렸어요</h2><p>“${esc(v)}” 카드가 트리에 반짝 걸렸어요.</p><ul class="wl">${st.wishes.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${stamp('tree')}${back()}`)},
- snow(v){smScarf.visible=true;text(`<h2>완성!</h2><p>${+v?'지나가 굴린 눈덩이로 눈사람 동생이 생길 것 같아요.':'눈사람 목에 빨간 목도리를 둘러 주니 아이들이 박수를 쳤어요.'}</p>${stamp('snowman')}${back()}`)},
+ snow(v){setScarf(true);text(`<h2>완성!</h2><p>${+v?'지나가 굴린 눈덩이로 눈사람 동생이 생길 것 같아요.':'눈사람 목에 빨간 목도리를 둘러 주니 아이들이 박수를 쳤어요.'}</p>${stamp('snowman')}${back()}`)},
  shop(v){BAGOPEN=false;const own=st.inv||{},bi=v!==undefined&&v!==''&&v!=='0'&&v!==0?+v-1:-1,B=bi>=0?BOOTHS[bi]:null,list=B?B.it.map(SI):SHOP;CURB=v||'';const rows=list.map(it=>{const i=SHOP.indexOf(it);const n=own[it.id]||0,worn=st.wear===it.id;let act;
   if(it.wear&&n)act=`<button class="opt sm" data-a="wear" data-v="${it.id}">${worn?'벗기':'쓰기'}</button>`;
   else if(it.wear&&!n||!it.wear)act=`<button class="opt sm${st.stars>=it.p?'':' dis'}" data-a="buyit" data-v="${i}">⭐${it.p}</button>`;
