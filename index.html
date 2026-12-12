@@ -39,6 +39,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
 @keyframes lampf{50%{opacity:.82}}
 #trainui .rock{position:absolute;inset:0;animation:rock 1.1s ease-in-out infinite}
 @keyframes rock{50%{transform:translateY(1.5px)}}
+.songh{display:flex;align-items:center;gap:8px}.yticon{display:inline-flex;line-height:0}.yticon svg{width:30px;height:21px}.ytlink{display:inline-flex;align-items:center;gap:8px;margin:2px 0 10px;font:15px 'Jua',sans-serif;color:#fff;text-decoration:none;background:linear-gradient(180deg,#ff2a4a,#d0102c);border:2px solid #f2cf7a;border-radius:999px;padding:7px 16px 7px 10px;box-shadow:0 3px 10px rgba(200,20,45,.35)}.ytlink svg{width:24px;height:17px;filter:drop-shadow(0 0 1px #fff)}.ytlink:active,.yticon:active{opacity:.75}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122300';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612130045';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -833,7 +834,7 @@ function bigMap(){if(paused)return;show(null,`<h2>지도</h2><canvas id="bigmap"
  const c=$('bigmap'),m=drawMap(c,true);c.onclick=e=>{const r=c.getBoundingClientRect(),yy=(e.clientY-r.top)*c.height/r.height,z=8-(c.height-m.pad-yy)/m.k;let k=0;ZONES.forEach((zz,i)=>{if(z<=zz.z+.5)k=i});ACT.goto(k)}}
 mini.onclick=bigMap;{const setMini=off=>{document.body.classList.toggle('minioff',off);$('minitog').setAttribute('aria-label',off?'지도 펼치기':'지도 접기');try{localStorage.setItem('jinaMini2',off?'1':'0')}catch(e){}};let off0=true;try{off0=localStorage.getItem('jinaMini2')!=='0'}catch(e){}setMini(off0);$('minitog').onclick=e=>{e.stopPropagation();setMini(!document.body.classList.contains('minioff'))}}
 function musicMenu(){if(paused)return;const zs=ENV.map((e,i)=>[ZONE_SONG[i],e.n]);
- show(null,`<h2>지나 노래</h2><p>${BGM.mode==='auto'?'거리를 옮길 때마다 그 거리 노래로 바뀌어요.':'고른 노래를 계속 들어요.'}</p><div class="songs"><button class="opt song${BGM.on&&BGM.mode==='auto'?' on':''}" data-a="song" data-v="auto"><span>거리마다 자동으로</span><small>추천</small></button>${SONGS.map((s,i)=>{const z=zs.filter(x=>x[0]===i).map(x=>x[1]);return`<button class="opt song${BGM.on&&BGM.mode==='fixed'&&BGM.fixed===i?' on':''}" data-a="song" data-v="${i}"><span>${esc(s.t)}</span><small>${z.length?z.join(', '):'자유 선곡'}</small></button>`}).join('')}<button class="opt song" data-a="song" data-v="off"><span>노래 끄기</span></button></div>${back('닫기')}`)}
+ show(null,`<h2 class="songh">Jinaa 노래<a class="yticon" href="https://youtube.com/@jinaa-w8p" target="_blank" rel="noopener" aria-label="Jinaa 유튜브 채널"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></a></h2><a class="ytlink" href="https://youtube.com/@jinaa-w8p" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>Jinaa 유튜브에서 더 듣기</span></a><p>${BGM.mode==='auto'?'거리를 옮길 때마다 그 거리 노래로 바뀌어요.':'고른 노래를 계속 들어요.'}</p><div class="songs"><button class="opt song${BGM.on&&BGM.mode==='auto'?' on':''}" data-a="song" data-v="auto"><span>거리마다 자동으로</span><small>추천</small></button>${SONGS.map((s,i)=>{const z=zs.filter(x=>x[0]===i).map(x=>x[1]);return`<button class="opt song${BGM.on&&BGM.mode==='fixed'&&BGM.fixed===i?' on':''}" data-a="song" data-v="${i}"><span>${esc(s.t)}</span><small>${z.length?z.join(', '):'자유 선곡'}</small></button>`}).join('')}<button class="opt song" data-a="song" data-v="off"><span>노래 끄기</span></button></div>${back('닫기')}`)}
 ACT.song=v=>{if(v==='off'){setMusic(false);toast('노래를 껐어요')}else if(v==='auto'){BGM.mode='auto';BGM.on=true;bgmZone();toast('거리마다 노래가 바뀌어요')}else{BGM.mode='fixed';BGM.fixed=+v;BGM.on=true;bgmPlay(+v);toast('♪ '+SONGS[+v].t)}closeM()};
 let faceMode='hf';
 const MODEL_FILE={hf:'jina_hf.glb.txt','3d':'jina.glb.txt'},MODEL_LABEL={hf:'지나: 실사','3d':'지나: 3D'};
