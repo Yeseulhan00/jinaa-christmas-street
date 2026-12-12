@@ -152,7 +152,7 @@ body.riding .toast{top:15%;background:linear-gradient(#f3d27a,#c99a3c);color:#4a
   <button class="opt main" data-a="start" id="startBtn">거리를 불러오는 중…</button>
 </div></div></div>
 
-<script>window.BUILD='202612122205';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.BUILD='202612122300';(function(){try{if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname))return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==window.BUILD&&sessionStorage.getItem('jinaReload')!==v){sessionStorage.setItem('jinaReload',v);const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{})}catch(e){}})()</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -671,7 +671,7 @@ function setMute(m){MUTED=m;try{localStorage.setItem('jinaMute',m?'1':'0')}catch
  document.querySelectorAll('video').forEach(v=>{v.muted=m||v.hasAttribute('autoplay')});
  if(m){if(BGM.el){try{BGM.el.pause()}catch(e){}}BGM.cur=-1;if(AC&&AC.state==='running')AC.suspend().catch(()=>{});toast('소리를 껐어요')}
  else{ac();BGM.cur=-1;if(BGM.on)bgmZone();else setMusic(true);toast('소리를 켰어요')}}
-function bgmZone(k){if(!BGM.on)return;const z=k===undefined?zIdx():k;bgmPlay(BGM.mode==='auto'?ZONE_SONG[z]:BGM.fixed);if(BGM.mode==='auto')setTimeout(()=>prefetchAround(z),1500)}
+function bgmZone(k){if(!BGM.on)return;if(typeof RIDE!=='undefined'&&RIDE){bgmPlay(SONGS.findIndex(x=>x.id==='whereto'));return}const z=k===undefined?zIdx():k;bgmPlay(BGM.mode==='auto'?ZONE_SONG[z]:BGM.fixed);if(BGM.mode==='auto')setTimeout(()=>prefetchAround(z),1500)}
 function musChip(){$('mus').textContent=BGM.on&&BGM.cur>=0?'♪ '+SONGS[BGM.cur].t:'노래 켜기'}
 function setMusic(on){BGM.on=on;if(on)bgmZone();else bgmStop();musChip()}
 function playSong(){const a=ac();if(!a)return;const t=a.currentTime;[72,76,79,81,79,76,77,79,84].forEach((n,i)=>{tone(mf(n),t+i*.22,.5,'triangle',.08);tone(mf(n-12),t+i*.22,.5,'sine',.05)})}
@@ -874,9 +874,9 @@ function whistle(){const a=ac();if(!a||a.state!=='running')return;const t0=a.cur
  o1.type='triangle';o2.type='triangle';o1.frequency.value=523;o2.frequency.value=659;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.09,t0+.08);g.gain.setValueAtTime(.09,t0+.5);g.gain.linearRampToValueAtTime(0,t0+.65);
  g.gain.linearRampToValueAtTime(.09,t0+.75);g.gain.setValueAtTime(.09,t0+1.5);g.gain.linearRampToValueAtTime(0,t0+1.8);o1.connect(g);o2.connect(g);g.connect(a.destination);o1.start(t0);o2.start(t0);o1.stop(t0+1.9);o2.stop(t0+1.9)}
 /* train ride: board at the platform, watch the village go by from the window, loop round and get off */
-function endRide(){if(!RIDE||RIDE.ph==='off')return;const T_=TRAIN;RIDE.ph='off';rideFade(()=>{T_.x=STOPX;T_.v=0;T_.st='stop';T_.wait=4;T_.whistled=true;P.pos.set(STOPX-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;toast('기차에서 내렸어요 ❄️')})}
+function endRide(){if(!RIDE||RIDE.ph==='off')return;const T_=TRAIN;RIDE.ph='off';rideFade(()=>{T_.x=STOPX;T_.v=0;T_.st='stop';T_.wait=4;T_.whistled=true;P.pos.set(STOPX-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;bgmZone();toast('기차에서 내렸어요 ❄️')})}
 function rideFade(fn){$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},420)}
-function startRide(){if(RIDE||!TRAIN)return;rideFade(()=>{RIDE={ph:'go',t:0};J.g.visible=false;document.body.classList.add('riding');TRAIN.st='out';TRAIN.wait=0;if(P.pos.z<-200)whistle();toast('기차가 출발해요! 칙칙폭폭 🚂')})}
+function startRide(){if(RIDE||!TRAIN)return;rideFade(()=>{RIDE={ph:'go',t:0};J.g.visible=false;document.body.classList.add('riding');bgmZone();TRAIN.st='out';TRAIN.wait=0;if(P.pos.z<-200)whistle();toast('기차가 출발해요! 칙칙폭폭 🚂')})}
 const RIDEPATH=new THREE.CatmullRomCurve3([[0,6],[0,-40],[0,-98],[6.5,-108],[8.6,-118],[8.8,-127],[8.2,-137],[3,-146],[0,-152],[0,-180],[0,-200],[0,-236]].map(([x,z])=>new THREE.Vector3(x,0,z)));const RIDELEN=RIDEPATH.getLength();
 const _rp=new THREE.Vector3(),_rt=new THREE.Vector3();
 function rideCam(dt){const T_=TRAIN,R_=RIDE;R_.t+=dt;
@@ -888,7 +888,7 @@ function rideCam(dt){const T_=TRAIN,R_=RIDE;R_.t+=dt;
  const cx=T_.x-11,sway=Math.sin(R_.t*9)*.012*Math.min(1,T_.v/6);
  cam.position.set(cx+1.2,2.35+sway,-249.5+.7);cam.lookAt(cx+5.5,2.0+sway*.5,-238);
  if(R_.ph==='go'&&T_.x>38){R_.ph='loop';rideFade(()=>{T_.st='gone';T_.wait=999;R_.ph='tour';R_.t=0;R_.d=0;R_.zk=-1})}
- else if(R_.ph==='back'&&T_.st==='stop'){R_.ph='off';rideFade(()=>{P.pos.set(T_.x-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;T_.wait=Math.min(T_.wait,4);ding(true);toast('기차 여행 끝! 눈마을역에 도착했어요 ❄️')})}}
+ else if(R_.ph==='back'&&T_.st==='stop'){R_.ph='off';rideFade(()=>{P.pos.set(T_.x-11,0,-245.6);P.head=0;camYaw=Math.PI*.15;camPos.set(P.pos.x+Math.sin(camYaw)*4.6,camH,P.pos.z+Math.cos(camYaw)*4.6);J.g.visible=true;document.body.classList.remove('riding');RIDE=null;bgmZone();T_.wait=Math.min(T_.wait,4);ding(true);toast('기차 여행 끝! 눈마을역에 도착했어요 ❄️')})}}
 function trainUpd(dt){const T_=TRAIN,near=P.pos.z<-200;
  if(T_.st==='in'){const d=STOPX-T_.x;T_.v=Math.max(1.2,Math.min(RIDE?9:14,Math.sqrt(Math.max(0,d)*2*1.1)));T_.x+=T_.v*dt;
   if(!T_.whistled&&T_.x>-40){T_.whistled=true;if(near)whistle()}if(d<.05){T_.x=STOPX;T_.v=0;T_.st='stop';T_.wait=9}}
